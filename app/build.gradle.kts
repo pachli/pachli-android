@@ -40,8 +40,8 @@ android {
 
     defaultConfig {
         applicationId = "app.pachli"
-        versionCode = 57
-        versionName = "3.10.0"
+        versionCode = 58
+        versionName = "3.11.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments["disableAnalytics"] = "true"
