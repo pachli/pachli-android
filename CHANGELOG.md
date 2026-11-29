@@ -1,5 +1,33 @@
 # Pachli changelog
 
+## v3.11.0
+
+See https://pachli.app/pachli/2026/11/29/3.11.0-release.html for full details and credits.
+
+### New features and other improvements
+
+- Allow creating a hashtag tab by space/# separating the hashtags (#[2524](https://github.com/pachli/pachli-android/pull/2524), [Guillermo](https://github.com/pachli/pachli-android/commits?author=guillermomora@tutamail.com))
+
+### Significant bug fixes
+
+- Include all tags when creating a post from a hashtag tab (#[2529](https://github.com/pachli/pachli-android/pull/2529), [Guillermo](https://github.com/pachli/pachli-android/commits?author=guillermomora@tutamail.com))
+- Make ComicNeue Italic font variant available ([Nik Clayton](https://github.com/pachli/pachli-android/commits?author=nik@ngo.org.uk))
+- Update cached follow/following/status count as necessary (#[2521](https://github.com/pachli/pachli-android/pull/2521), [Nik Clayton](https://github.com/pachli/pachli-android/commits?author=nik@ngo.org.uk))
+- Disable follow and subscribe buttons on blocked domains (#[2507](https://github.com/pachli/pachli-android/pull/2507), [Guillermo](https://github.com/pachli/pachli-android/commits?author=guillermomora@tutamail.com))
+- Update visible account data when account is updated (#[2515](https://github.com/pachli/pachli-android/pull/2515), [Nik Clayton](https://github.com/pachli/pachli-android/commits?author=nik@ngo.org.uk))
+
+### Translations
+
+- Update Catalan translations ([Guillermo](https://github.com/pachli/pachli-android/commits?author=guillermo-mora@users.noreply.hosted.weblate.org))
+- Update Dutch translations ([Thomas-N](https://github.com/pachli/pachli-android/commits?author=thomas-n@users.noreply.hosted.weblate.org))
+- Update Estonian translations ([Priit Jõerüüt](https://github.com/pachli/pachli-android/commits?author=jrthwlate@users.noreply.hosted.weblate.org))
+- Update French translations ([Terry L](https://github.com/pachli/pachli-android/commits?author=tl@users.noreply.hosted.weblate.org))
+- Update German translations ([Kachelkaiser](https://github.com/pachli/pachli-android/commits?author=kachelkaiser@users.noreply.hosted.weblate.org))
+- Update Irish translations ([Aindriú Mac Giolla Eoin](https://github.com/pachli/pachli-android/commits?author=aindriu80@users.noreply.hosted.weblate.org))
+- Update Latvian translations ([Edgars Andersons](https://github.com/pachli/pachli-android/commits?author=edgarsons@users.noreply.hosted.weblate.org))
+- Update Slovak translations ([Russssty](https://github.com/pachli/pachli-android/commits?author=russssty@users.noreply.hosted.weblate.org))
+- Update Spanish translations ([Juan M Sevilla](https://github.com/pachli/pachli-android/commits?author=jumase@users.noreply.hosted.weblate.org))
+
 ## v3.10.0
 
 See https://pachli.app/pachli/2026/10/29/3.10.0-release.html for full details and credits.
