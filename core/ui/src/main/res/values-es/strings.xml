@@ -170,7 +170,7 @@
     <string name="action_follow_request_accept">Aceptar solicitud de seguimiento</string>
     <string name="action_follow_request_reject">Rechazar solicitud de seguimiento</string>
     <string name="action_moderation_warning_view">Ver advertencia de moderación</string>
-    <string name="action_open_reportee_profile">Abrir perfil de la cuenta denunciada</string>
+    <string name="action_open_reportee_profile">Abrir perfil denunciado</string>
     <string name="action_open_report">Abrir denuncia</string>
     <string name="description_quoted_post_prefix">Publicación citada:</string>
     <string name="create_poll_title">Encuesta</string>
