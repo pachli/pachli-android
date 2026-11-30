@@ -58,6 +58,7 @@ import androidx.core.view.WindowCompat
 import app.pachli.core.designsystem.theme.ThemePreviews
 import app.pachli.core.designsystem.theme.pachliColors
 import com.composables.core.DoNothing
+import com.composeunstyled.DialogProperties
 import com.composeunstyled.LocalModalWindow
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledButton
@@ -110,6 +111,7 @@ fun PachliAlertDialog(
 
     UnstyledDialog(
         state = dialogState,
+        properties = DialogProperties(dismissOnBackPress = true),
         onDismiss = onDismissRequest,
     ) {
         UnstyledScrim(scrimColor = MaterialTheme.colorScheme.scrim.copy(alpha = 0.32f))
