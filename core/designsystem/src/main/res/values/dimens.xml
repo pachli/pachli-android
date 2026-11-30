@@ -84,6 +84,9 @@
     <dimen name="timeline_status_avatar_height">48dp</dimen>
     <dimen name="timeline_status_avatar_width">48dp</dimen>
 
+    <!-- Must be equal to account_avatar_margin + timeline_status_avatar_width -->
+    <dimen name="status_control_margin">62dp</dimen>
+
     <dimen name="timeline_quoted_status_avatar_height">36dp</dimen>
     <dimen name="timeline_quoted_status_avatar_width">36dp</dimen>
 

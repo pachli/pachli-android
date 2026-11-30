@@ -22,14 +22,13 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.dependencies
+import org.gradle.kotlin.dsl.invoke
 
 class AndroidComposeConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             with(pluginManager) {
                 apply("org.jetbrains.kotlin.plugin.compose")
-                // Temporarily disable screenshot tests until support improves.
-                // apply("com.android.compose.screenshot")
             }
 
             when {
@@ -41,15 +40,34 @@ class AndroidComposeConventionPlugin : Plugin<Project> {
                         composeOptions {
                             kotlinCompilerExtensionVersion = "1.5.15"
                         }
-                        // Temporarily disable screenshot tests until support improves.
-                        // experimentalProperties["android.experimental.enableScreenshotTest"] = true
+
+                        testOptions {
+                            screenshotTests.create("screenshotTest") {
+                                engineVersion = libs.findVersion("compose-screenshot").get().toString()
+                                targetVariants.add("orangeGoogleDebug")
+
+                                dependencies {
+                                    implementation(libs.findLibrary("androidx.compose.ui.tooling").get())
+                                    implementation(libs.findLibrary("screenshot-validation-api").get())
+                                }
+                            }
+                        }
                     }
                 }
 
                 pluginManager.hasPlugin("com.android.library") -> {
                     configure<LibraryExtension> {
-                        // Temporarily disable screenshot tests until support improves.
-                        // experimentalProperties["android.experimental.enableScreenshotTest"] = true
+                        testOptions {
+                            screenshotTests.create("screenshotTest") {
+                                engineVersion = libs.findVersion("compose-screenshot").get().toString()
+                                targetVariants.add("orangeGoogleDebug")
+
+                                dependencies {
+                                    implementation(libs.findLibrary("androidx.compose.ui.tooling").get())
+                                    implementation(libs.findLibrary("screenshot-validation-api").get())
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -72,10 +90,18 @@ class AndroidComposeConventionPlugin : Plugin<Project> {
                 add("androidTestImplementation", libs.findLibrary("espresso.core").get())
                 add("androidTestImplementation", libs.findLibrary("androidx.test.junit").get())
                 add("androidTestImplementation", libs.findLibrary("truth").get())
+            }
 
-                // Temporarily disable screenshot tests until support improves.
-                // add("screenshotTestImplementation", libs.findLibrary("screenshot.validation.api").get())
-                // add("screenshotTestImplementation", libs.findLibrary("androidx.compose.ui.tooling").get())
+            if ("precommit" in tasks.names) {
+                tasks.named("precommit") {
+                    dependsOn("updateOrangeGoogleDebugScreenshotTestDefaultTestSuite")
+                }
+            } else {
+                tasks.register("precommit") {
+                    group = "Verification"
+                    description = "Update screenshots"
+                    dependsOn("updateOrangeGoogleDebugScreenshotTestDefaultTestSuite")
+                }
             }
         }
     }
