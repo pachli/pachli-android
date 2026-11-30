@@ -42,10 +42,10 @@ import app.pachli.core.designsystem.theme.ThemePreviews
 import app.pachli.core.designsystem.theme.androidAttrTextColorPrimary
 import app.pachli.core.designsystem.theme.pachliColors
 import app.pachli.core.ui.R
-import com.composeunstyled.Icon
 import com.composeunstyled.ProvideContentColor
 import com.composeunstyled.ProvideTextStyle
 import com.composeunstyled.Text
+import com.composeunstyled.UnstyledIcon
 
 @Composable
 @ReadOnlyComposable
@@ -178,7 +178,7 @@ internal fun PreviewPachliListItem() {
                 headlineContent = { Text(text = "Headline and trailing 1") },
                 trailingContent = {
                     IconButton(onClick = { }) {
-                        Icon(
+                        UnstyledIcon(
                             painterResource(R.drawable.ic_check_24dp),
                             contentDescription = "Localized description",
                             tint = pachliColors.colorControlNormal,
@@ -190,7 +190,7 @@ internal fun PreviewPachliListItem() {
                 headlineContent = { Text(text = "Headline and trailing 2") },
                 trailingContent = {
                     IconButton(onClick = { }) {
-                        Icon(
+                        UnstyledIcon(
                             painterResource(R.drawable.ic_check_24dp),
                             contentDescription = "Localized description",
                             tint = pachliColors.colorControlNormal,
@@ -218,7 +218,7 @@ internal fun PreviewPachliListItem() {
                 supportingContent = { Text(text = "This is supporting text") },
                 trailingContent = {
                     IconButton(onClick = { }) {
-                        Icon(
+                        UnstyledIcon(
                             painterResource(R.drawable.ic_favourite_24dp),
                             contentDescription = "Localized description",
                             tint = pachliColors.colorControlNormal,
@@ -231,7 +231,7 @@ internal fun PreviewPachliListItem() {
                 supportingContent = { Text("Some basic text") },
                 trailingContent = {
                     IconButton(onClick = { }) {
-                        Icon(
+                        UnstyledIcon(
                             painterResource(R.drawable.ic_favourite_24dp),
                             contentDescription = "Localized description",
                             tint = pachliColors.colorControlNormal,
@@ -243,7 +243,7 @@ internal fun PreviewPachliListItem() {
                 headlineContent = { Text("Long text that runs over two lines at typical size") },
                 trailingContent = {
                     IconButton(onClick = { }) {
-                        Icon(
+                        UnstyledIcon(
                             painterResource(R.drawable.ic_favourite_24dp),
                             contentDescription = "Localized description",
                             tint = pachliColors.colorControlNormal,

@@ -20,13 +20,17 @@ package app.pachli.core.ui.components
 import android.os.Build
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.displayCutoutPadding
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSizeIn
@@ -34,17 +38,18 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextFieldDefaults.contentPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -57,15 +62,13 @@ import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import app.pachli.core.designsystem.theme.ThemePreviews
 import app.pachli.core.designsystem.theme.pachliColors
-import com.composables.core.DoNothing
+import com.composeunstyled.DialogPanel
 import com.composeunstyled.DialogProperties
 import com.composeunstyled.LocalModalWindow
+import com.composeunstyled.Scrim
 import com.composeunstyled.Text
 import com.composeunstyled.UnstyledButton
 import com.composeunstyled.UnstyledDialog
-import com.composeunstyled.UnstyledDialogPanel
-import com.composeunstyled.UnstyledScrim
-import com.composeunstyled.rememberDialogState
 
 /** Test tag for the dialog's positive button. */
 const val DIALOG_BUTTON_POSITIVE = "DIALOG_BUTTON_POSITIVE"
@@ -83,17 +86,19 @@ const val DIALOG_BUTTON_NEGATIVE = "DIALOG_BUTTON_NEGATIVE"
  * @param onDismissRequest Called if the dialog is dismissed.
  * @param onConfirm Called if the user confirms.
  */
+@Suppress("ktlint:compose:modifier-not-used-at-root")
 @Composable
 fun PachliAlertDialog(
     dialogTitle: String,
     dialogText: String,
     modifier: Modifier = Modifier,
     isVisible: Boolean = false,
-    onDismissRequest: () -> Unit = DoNothing,
-    onConfirm: () -> Unit = DoNothing,
+    onDismissRequest: () -> Unit = {},
+    onConfirm: () -> Unit = {},
 ) {
-    val dialogState = rememberDialogState(initiallyVisible = LocalInspectionMode.current)
-    SideEffect { dialogState.visible = isVisible }
+    var dialogVisible by remember { mutableStateOf(true) }
+
+    SideEffect { dialogVisible = isVisible }
 
     /** The actual title to display. */
     var title by rememberSaveable { mutableStateOf(dialogTitle) }
@@ -104,96 +109,108 @@ fun PachliAlertDialog(
     // If the dialog is becoming visible then save the title and text to display.
     // These will be used while the dialog is hidden, to ensure the content does
     // not disappear during any animations when the dialog is dismissed.
-    if (isVisible && !dialogState.visible) {
+    if (isVisible && !dialogVisible) {
         title = dialogTitle
         text = dialogText
     }
 
     UnstyledDialog(
-        state = dialogState,
-        properties = DialogProperties(dismissOnBackPress = true),
-        onDismiss = onDismissRequest,
+        visible = dialogVisible,
+        properties = DialogProperties(dismissOnBackPress = true, dismissOnClickOutside = true),
+        onDismissRequest = {
+            onDismissRequest()
+            dialogVisible = false
+        },
+        overlay = {
+            Scrim(scrimColor = MaterialTheme.colorScheme.scrim.copy(alpha = 0.32f))
+        },
     ) {
-        UnstyledScrim(scrimColor = MaterialTheme.colorScheme.scrim.copy(alpha = 0.32f))
+        AdjustSystemBarColors(dialogVisible)
 
-        AdjustSystemBarColors(dialogState.visible)
-
-        UnstyledDialogPanel(
-            modifier = modifier
-                .displayCutoutPadding()
-                .systemBarsPadding()
-                .widthIn(min = 280.dp, max = 560.dp)
-                .padding(start = 24.dp, top = 18.dp, end = 24.dp, bottom = 0.dp)
-                .clip(RoundedCornerShape(8.dp))
-                .background(pachliColors.backgroundFloating),
-            enter = fadeIn(),
-            exit = fadeOut(),
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center,
         ) {
-            Column {
-                Column(Modifier.padding(start = 24.dp, top = 24.dp, end = 24.dp)) {
-                    Text(
-                        text = title,
-                        style = TextStyle(
-                            fontWeight = FontWeight.Medium,
-                            fontSize = 20.sp,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        ),
-                        modifier = Modifier.semantics {
-                            heading()
-                            paneTitle = title
-                        },
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        modifier = Modifier.defaultMinSize(minHeight = 48.dp),
-                        text = text,
-                        style = TextStyle(
-                            fontSize = 16.sp,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        ),
-                    )
-                }
-                Row(
-                    modifier = Modifier
-                        .align(Alignment.End)
-                        .padding(start = 12.dp, top = 0.dp, end = 12.dp, bottom = 0.dp),
-                ) {
-                    // TODO: Style provider for consistent buttons? DialogButton fun?
-                    UnstyledButton(
-                        onClick = onDismissRequest,
-                        modifier = Modifier
-                            .testTag(DIALOG_BUTTON_NEGATIVE)
-                            .requiredSizeIn(minHeight = 48.dp, minWidth = 64.dp)
-                            .padding(start = 12.dp, top = 10.dp, end = 12.dp, bottom = 10.dp),
-                        shape = RoundedCornerShape(4.dp),
-                        contentPadding = PaddingValues(start = 12.dp, top = 10.dp, end = 12.dp, bottom = 10.dp),
-                        contentColor = MaterialTheme.colorScheme.primary,
-                    ) {
+            DialogPanel(
+                modifier = modifier
+                    .displayCutoutPadding()
+                    .systemBarsPadding()
+                    .widthIn(min = 280.dp, max = 560.dp)
+                    .padding(start = 24.dp, top = 18.dp, end = 24.dp, bottom = 0.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(pachliColors.backgroundFloating),
+                paneTitle = title,
+                enter = fadeIn(),
+                exit = fadeOut(),
+            ) {
+                Column {
+                    Column(Modifier.padding(start = 24.dp, top = 24.dp, end = 24.dp)) {
                         Text(
+                            text = title,
                             style = TextStyle(
                                 fontWeight = FontWeight.Medium,
-                                fontSize = 14.sp,
+                                fontSize = 20.sp,
+                                color = MaterialTheme.colorScheme.onSurface,
                             ),
-                            text = stringResource(android.R.string.cancel),
+                            modifier = Modifier.semantics {
+                                heading()
+                                paneTitle = title
+                            },
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            modifier = Modifier.defaultMinSize(minHeight = 48.dp),
+                            text = text,
+                            style = TextStyle(
+                                fontSize = 16.sp,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            ),
                         )
                     }
-                    UnstyledButton(
-                        onClick = onConfirm,
+                    Row(
                         modifier = Modifier
-                            .testTag(DIALOG_BUTTON_POSITIVE)
-                            .requiredSizeIn(minHeight = 48.dp, minWidth = 64.dp)
-                            .padding(start = 12.dp, top = 10.dp, end = 12.dp, bottom = 10.dp),
-                        shape = RoundedCornerShape(4.dp),
-                        contentPadding = PaddingValues(start = 12.dp, top = 10.dp, end = 12.dp, bottom = 10.dp),
-                        contentColor = MaterialTheme.colorScheme.primary,
+                            .align(Alignment.End)
+                            .padding(start = 12.dp, top = 0.dp, end = 12.dp, bottom = 0.dp),
                     ) {
-                        Text(
-                            style = TextStyle(
-                                fontWeight = FontWeight.Medium,
-                                fontSize = 14.sp,
-                            ),
-                            text = stringResource(android.R.string.ok),
-                        )
+                        // TODO: Style provider for consistent buttons? DialogButton fun?
+                        UnstyledButton(
+                            onClick = onDismissRequest,
+                            modifier = Modifier
+                                .testTag(DIALOG_BUTTON_NEGATIVE)
+                                .requiredSizeIn(minHeight = 48.dp, minWidth = 64.dp)
+                                .padding(start = 12.dp, top = 10.dp, end = 12.dp, bottom = 10.dp)
+                                .clip(RoundedCornerShape(4.dp)),
+                            contentPadding = PaddingValues(start = 12.dp, top = 10.dp, end = 12.dp, bottom = 10.dp),
+                            indication = LocalIndication.current,
+                        ) {
+                            Text(
+                                style = TextStyle(
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.Medium,
+                                    fontSize = 14.sp,
+                                ),
+                                text = stringResource(android.R.string.cancel),
+                            )
+                        }
+                        UnstyledButton(
+                            onClick = onConfirm,
+                            modifier = Modifier
+                                .testTag(DIALOG_BUTTON_POSITIVE)
+                                .requiredSizeIn(minHeight = 48.dp, minWidth = 64.dp)
+                                .padding(start = 12.dp, top = 10.dp, end = 12.dp, bottom = 10.dp)
+                                .clip(RoundedCornerShape(4.dp)),
+                            contentPadding = PaddingValues(start = 12.dp, top = 10.dp, end = 12.dp, bottom = 10.dp),
+                            indication = LocalIndication.current,
+                        ) {
+                            Text(
+                                style = TextStyle(
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.Medium,
+                                    fontSize = 14.sp,
+                                ),
+                                text = stringResource(android.R.string.ok),
+                            )
+                        }
                     }
                 }
             }
