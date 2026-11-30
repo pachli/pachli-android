@@ -23,6 +23,11 @@ dependencyResolutionManagement {
                 includeGroupByRegex("androidx.*")
             }
         }
+        // Try and download from the Google-hosted Maven mirror first,
+        // to limit 429s from Maven Central.
+        maven("https://maven-central.storage-download.googleapis.com/maven2/") {
+            name = "MavenCentralGoogleMirror"
+        }
         mavenCentral()
         maven("https://jitpack.io")
     }
