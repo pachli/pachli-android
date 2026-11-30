@@ -731,4 +731,11 @@
     <string name="notification_collection_update_format">&lt;b&gt;%1$s&lt;/b&gt; päivitti kokoelman jossa olet</string>
     <string name="notification_collection_add_body_format">%1$s, %2$s</string>
     <string name="notification_collection_update_body_format">%1$s, %2$s</string>
+    <string name="warning_duplicate_hashtags_fmt">Kaksoiskappaleet jätetään huomiotta: %1$s</string>
+    <string name="add_hashtags_title">Lisää aihetunnisteita</string>
+    <string name="edit_hashtags_hint">Aihetunnisteet välilyönnillä erotettuina, # ei välttämätön</string>
+    <string name="pref_labs_glide_user_image_decoder_disabled_summary">Ei käytössä Android-versioissa &lt; 10</string>
+    <string name="pref_labs_glide_user_image_decoder_off_summary">Toiminta Pachlin versioissa 3.10.0 saakka</string>
+    <string name="pref_labs_glide_user_image_decoder_on_summary">Saattaa parantaa suorituskykyä ja muistin käyttöä</string>
+    <string name="pref_labs_glide_use_image_decoder_title">Käytä ImageDecoderia kuvia ladattaessa</string>
 </resources>
