@@ -32,7 +32,7 @@ androidx-room3 = "3.0.3"
 app-update = "2.1.0"
 apollographql = "5.2.0"
 blurview = "version-3.2.0"
-compose-screenshot = "0.0.1-alpha13"
+compose-screenshot = "0.0.1-alpha17"
 composeunstyled = "1.49.6"
 conscrypt = "2.9.0"
 constraintlayout-compose = "1.1.1"
@@ -120,7 +120,6 @@ legacy-kapt = { id = "com.android.legacy-kapt", version.ref = "agp" }
 moshixir = { id = "dev.zacsweers.moshix", version.ref = "moshix" }
 apollographql = { id = "com.apollographql.apollo", version.ref = "apollographql" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-compose-screenshot = { id = "com.android.compose.screenshot", version.ref = "compose-screenshot" }
 
 # Plugins defined by this project
 pachli-android-application = { id = "pachli.android.application", version = "unspecified" }

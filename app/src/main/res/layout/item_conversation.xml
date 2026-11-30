@@ -17,51 +17,49 @@
   ~ see <http://www.gnu.org/licenses>.
   -->
 
-<layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/status_container"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false">
 
-    <androidx.constraintlayout.widget.ConstraintLayout xmlns:tools="http://schemas.android.com/tools"
-        android:id="@+id/status_container"
+    <TextView
+        android:id="@+id/conversation_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:clipChildren="false"
-        android:clipToPadding="false">
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="@dimen/status_reblogged_bar_padding_top"
+        android:layout_marginBottom="14dp"
+        android:gravity="center_vertical"
+        android:lineSpacingMultiplier="1.1"
+        android:textSize="?attr/status_text_medium"
+        android:textStyle="normal|bold"
+        app:layout_constraintLeft_toRightOf="parent"
+        app:layout_constraintRight_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="RtlSymmetry"
+        tools:text="ConnyDuck boosted"
+        tools:visibility="visible" />
 
-        <TextView
-            android:id="@+id/conversation_name"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
-            android:layout_marginTop="@dimen/status_reblogged_bar_padding_top"
-            android:layout_marginBottom="14dp"
-            android:gravity="center_vertical"
-            android:lineSpacingMultiplier="1.1"
-            android:textSize="?attr/status_text_medium"
-            android:textStyle="normal|bold"
-            app:layout_constraintLeft_toRightOf="parent"
-            app:layout_constraintRight_toLeftOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:ignore="RtlSymmetry"
-            tools:text="ConnyDuck boosted"
-            tools:visibility="visible" />
+    <app.pachli.core.ui.ConversationStatusView
+        android:id="@+id/status_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:layout_marginStart="14dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/conversation_name" />
 
-        <app.pachli.core.ui.ConversationStatusView
-            android:id="@+id/status_view"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:layout_marginStart="14dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/conversation_name" />
-
-        <app.pachli.core.ui.StatusControlView
-            android:id="@+id/status_controls"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@{@dimen/account_avatar_margin + @dimen/timeline_status_avatar_width}"
-            app:layout_constraintStart_toStartOf="@id/status_view"
-            app:layout_constraintTop_toBottomOf="@id/status_view"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</layout>
+    <app.pachli.core.ui.StatusControlView
+        android:id="@+id/status_controls"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/status_control_margin"
+        app:layout_constraintStart_toStartOf="@id/status_view"
+        app:layout_constraintTop_toBottomOf="@id/status_view"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>
