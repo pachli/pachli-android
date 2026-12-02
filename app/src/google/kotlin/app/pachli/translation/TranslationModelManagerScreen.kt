@@ -27,10 +27,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -65,13 +67,12 @@ import app.pachli.core.designsystem.theme.pachliColors
 import app.pachli.core.ui.components.PachliListItem
 import app.pachli.core.ui.components.PreviewPachliTheme
 import app.pachli.core.ui.components.attrDimenResource
-import com.composables.core.ScrollArea
-import com.composables.core.Thumb
-import com.composables.core.ThumbVisibility
-import com.composables.core.VerticalScrollbar
-import com.composables.core.rememberScrollAreaState
-import com.composeunstyled.Icon
 import com.composeunstyled.Text
+import com.composeunstyled.Thumb
+import com.composeunstyled.ThumbVisibility
+import com.composeunstyled.UnstyledIcon
+import com.composeunstyled.UnstyledVerticalScrollbar
+import com.composeunstyled.rememberScrollbarState
 import com.github.michaelbull.result.Err
 import com.github.michaelbull.result.Ok
 import com.github.michaelbull.result.get
@@ -175,7 +176,7 @@ private fun TranslationModelManagerContent(
 
 /**
  * Shows a scrollable list of [translationModels], separated into sections of
- * models that have been downloaded (and can be deleted) and models that can
+ * models that have been downloaded (and can be deleted), and models that can
  * be downloaded.
  *
  * @param translationModels All translation models.
@@ -191,7 +192,7 @@ private fun TranslationModelList(
     modifier: Modifier = Modifier,
 ) {
     val lazyListState = rememberLazyListState()
-    val state = rememberScrollAreaState(lazyListState)
+    val scrollBarState = rememberScrollbarState(lazyListState)
 
     // Bail if there are no items to display (e.g., on first open, or after the
     // device is rotated). If you don't do this the list appears with 0 elements,
@@ -202,7 +203,7 @@ private fun TranslationModelList(
 
     val (loaded, remote) = items.partition { it.translationModelDownloadState.get() is Loadable.Loaded }
 
-    ScrollArea(modifier = modifier, state = state) {
+    Box(modifier = modifier) {
         LazyColumn(state = lazyListState) {
             item { ModelHeadingListItem(stringResource(R.string.translation_model_manager_fragment_downloaded_heading)) }
             items(items = loaded, key = { it.remoteModel.language }, contentType = { "Downloaded" }) {
@@ -215,14 +216,18 @@ private fun TranslationModelList(
             item { Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars)) }
         }
 
-        VerticalScrollbar(
+        UnstyledVerticalScrollbar(
+            scrollbarState = scrollBarState,
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .fillMaxHeight()
+                .windowInsetsPadding(WindowInsets.navigationBars)
                 .width(4.dp),
         ) {
             Thumb(
-                Modifier.background(Color.LightGray),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Color.LightGray),
                 thumbVisibility = ThumbVisibility.HideWhileIdle(
                     enter = fadeIn(),
                     exit = fadeOut(),
@@ -282,7 +287,7 @@ private fun DownloadedTranslationModelListItem(
             headlineContent = { Text(text = displayLanguage) },
             trailingContent = {
                 IconButton(onClick = { }) {
-                    Icon(
+                    UnstyledIcon(
                         painterResource(R.drawable.ic_check_circle),
                         contentDescription = "",
                     )
@@ -324,7 +329,7 @@ private fun DownloadedTranslationModelListItem(
         },
         trailingContent = {
             IconButton(onClick = { onDelete(viewData) }) {
-                Icon(
+                UnstyledIcon(
                     painterResource(app.pachli.core.ui.R.drawable.outline_delete_24),
                     deleteModelLabel,
                     tint = pachliColors.colorControlNormal,
@@ -401,7 +406,7 @@ private fun DownloadableTranslationModelListItem(
                 )
             } else {
                 IconButton(onClick = { onDownload(viewData) }) {
-                    Icon(
+                    UnstyledIcon(
                         painterResource(R.drawable.ic_file_download_black_24dp),
                         null,
                         tint = pachliColors.colorControlNormal,
