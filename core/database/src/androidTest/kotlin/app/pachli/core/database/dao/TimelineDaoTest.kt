@@ -21,7 +21,6 @@ import androidx.paging.PagingSource
 import androidx.room3.support.getSupportWrapper
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.pachli.core.database.AppDatabase
-import app.pachli.core.database.model.PachliAccountEntity
 import app.pachli.core.database.model.StatusEntity
 import app.pachli.core.database.model.TimelineAccountEntity
 import app.pachli.core.database.model.TimelineStatusEntity
@@ -29,6 +28,7 @@ import app.pachli.core.model.Card
 import app.pachli.core.model.Emoji
 import app.pachli.core.model.PreviewCardKind
 import app.pachli.core.model.Status
+import app.pachli.core.testing.fakes.fakePachliAccountEntity
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import javax.inject.Inject
@@ -64,14 +64,7 @@ class TimelineDaoTest {
         runTest {
             // Insert two accounts with IDs 1 and 2, which are assumed to exist
             // by the tests.
-            val activeAccount = PachliAccountEntity(
-                pachliAccountId = 1L,
-                domain = "mastodon.example",
-                accessToken = "token",
-                clientId = "id",
-                clientSecret = "secret",
-                isActive = true,
-            )
+            val activeAccount = fakePachliAccountEntity()
 
             accountDao.upsert(activeAccount)
 
