@@ -58,6 +58,12 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                 group = "Verification"
                 description = "Runs the precommit tests."
                 dependsOn("testOrangeGoogleDebugUnitTest")
+
+                // The managed device tasks don't exist at this point, depend on them
+                // if/when they appear.
+                tasks.matching { it.name == "pixel9api31OrangeGoogleDebugAndroidTest" }.forEach {
+                    dependsOn(it)
+                }
             }
         }
     }
