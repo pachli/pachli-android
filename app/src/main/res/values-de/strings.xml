@@ -740,4 +740,7 @@
     <string name="pref_labs_glide_user_image_decoder_on_summary">Kann die Leistung und die Speichernutzung verbessern</string>
     <string name="pref_labs_glide_user_image_decoder_off_summary">Verhalten bis einschließlich Pachli 3.10.0</string>
     <string name="pref_labs_glide_user_image_decoder_disabled_summary">Deaktiviert bei Android-Versionen &lt; 10</string>
+    <string name="edit_hashtags_hint">Hashtags getrennt durch Leerzeichen, # optional</string>
+    <string name="add_hashtags_title">Hashtags hinzufügen</string>
+    <string name="warning_duplicate_hashtags_fmt">Duplikate werden ignoriert: %1$s</string>
 </resources>
