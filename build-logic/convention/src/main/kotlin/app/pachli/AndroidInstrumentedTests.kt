@@ -18,6 +18,7 @@ package app.pachli
 
 import com.android.build.api.variant.LibraryAndroidComponentsExtension
 import org.gradle.api.Project
+import org.gradle.kotlin.dsl.support.uppercaseFirstChar
 
 /**
  * Disable unnecessary Android instrumented tests for the [project] if there is no `androidTest`
@@ -27,14 +28,15 @@ import org.gradle.api.Project
  * the following message:
  *
  * > Starting 0 tests on AVD
- *
- * Note: this could be improved by checking other potential sourceSets based on buildTypes and
- * flavors.
  */
 internal fun LibraryAndroidComponentsExtension.disableUnnecessaryAndroidTests(
     project: Project,
-) = beforeVariants {
-    val androidTestDirExists = project.projectDir.resolve("src/androidTest").exists()
+) = beforeVariants { variantBuilder ->
+    // "OrangeGoogle", "BlueFdroid", etc.
+    val variantDirSuffix = variantBuilder.productFlavors.joinToString("") { it.second.uppercaseFirstChar() }
+
+    val androidTestDirExists = project.projectDir.resolve("src/androidTest").exists() ||
+        project.projectDir.resolve("src/androidTest$variantDirSuffix").exists()
 
     if (!androidTestDirExists) {
         project.configurations.named("androidTestImplementation").configure {
@@ -42,5 +44,5 @@ internal fun LibraryAndroidComponentsExtension.disableUnnecessaryAndroidTests(
         }
     }
 
-    it.enableAndroidTest = it.enableAndroidTest && androidTestDirExists
+    variantBuilder.enableAndroidTest = variantBuilder.enableAndroidTest && androidTestDirExists
 }
