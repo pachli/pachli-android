@@ -18,19 +18,13 @@
 package app.pachli.translation
 
 import androidx.annotation.VisibleForTesting
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -46,7 +40,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -66,12 +59,10 @@ import app.pachli.core.designsystem.theme.androidAttrTextColorPrimary
 import app.pachli.core.designsystem.theme.pachliColors
 import app.pachli.core.ui.components.PachliListItem
 import app.pachli.core.ui.components.PreviewPachliTheme
+import app.pachli.core.ui.components.VerticalScrollbar
 import app.pachli.core.ui.components.attrDimenResource
 import com.composeunstyled.Text
-import com.composeunstyled.Thumb
-import com.composeunstyled.ThumbVisibility
 import com.composeunstyled.UnstyledIcon
-import com.composeunstyled.UnstyledVerticalScrollbar
 import com.composeunstyled.rememberScrollbarState
 import com.github.michaelbull.result.Err
 import com.github.michaelbull.result.Ok
@@ -79,7 +70,6 @@ import com.github.michaelbull.result.get
 import com.github.michaelbull.result.getError
 import com.google.mlkit.nl.translate.TranslateRemoteModel
 import java.util.Locale
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
@@ -192,7 +182,7 @@ private fun TranslationModelList(
     modifier: Modifier = Modifier,
 ) {
     val lazyListState = rememberLazyListState()
-    val scrollBarState = rememberScrollbarState(lazyListState)
+    val scrollbarState = rememberScrollbarState(lazyListState)
 
     // Bail if there are no items to display (e.g., on first open, or after the
     // device is rotated). If you don't do this the list appears with 0 elements,
@@ -216,25 +206,12 @@ private fun TranslationModelList(
             item { Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars)) }
         }
 
-        UnstyledVerticalScrollbar(
-            scrollbarState = scrollBarState,
+        VerticalScrollbar(
+            scrollbarState = scrollbarState,
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .fillMaxHeight()
-                .windowInsetsPadding(WindowInsets.navigationBars)
-                .width(4.dp),
-        ) {
-            Thumb(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(Color.LightGray),
-                thumbVisibility = ThumbVisibility.HideWhileIdle(
-                    enter = fadeIn(),
-                    exit = fadeOut(),
-                    hideDelay = 2500.milliseconds,
-                ),
-            )
-        }
+                .windowInsetsPadding(WindowInsets.navigationBars),
+        )
     }
 }
 
