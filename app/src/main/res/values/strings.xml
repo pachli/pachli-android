@@ -149,6 +149,7 @@
     <string name="action_continue_edit">Continue editing</string>
     <string name="action_send">TOOT</string>
     <string name="action_send_public">TOOT!</string>
+    <string name="action_send_scheduled">SCHEDULE</string>
     <string name="action_send_public_content_description">Send public post</string>
     <string name="action_send_unlisted_content_description">Send unlisted post</string>
     <string name="action_send_private_content_description">Send followers-only post</string>

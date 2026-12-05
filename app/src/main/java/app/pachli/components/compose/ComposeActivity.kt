@@ -797,6 +797,7 @@ class ComposeActivity :
                 } else {
                     binding.composeScheduleView.setDateTime(scheduledAt)
                 }
+                binding.composeTootButton.setScheduled(scheduledAt != null)
                 updateScheduleButton()
             }
         }

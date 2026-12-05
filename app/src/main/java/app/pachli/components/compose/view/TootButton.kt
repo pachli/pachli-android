@@ -45,20 +45,43 @@ class TootButton
         setPadding(padding, 0, padding, 0)
     }
 
-    fun setStatusVisibility(view: View, visibility: Status.Visibility) {
-        if (!smallStyle) {
-            icon = visibility.iconDrawable(view)
+    /** Last visibility set; named to keep it apart from [View.getVisibility]. */
+    private var statusVisibility = Status.Visibility.UNKNOWN
 
-            when (visibility) {
-                Status.Visibility.UNKNOWN -> { /* do nothing */ }
-                Status.Visibility.PUBLIC -> setText(R.string.action_send_public)
-                Status.Visibility.UNLISTED -> setText(R.string.action_send)
-                Status.Visibility.PRIVATE -> setText(R.string.action_send)
-                Status.Visibility.DIRECT -> setText(R.string.action_send)
+    /** True if the post will be scheduled instead of sent now. */
+    private var scheduled = false
+
+    fun setStatusVisibility(view: View, visibility: Status.Visibility) {
+        statusVisibility = visibility
+        if (!smallStyle) icon = visibility.iconDrawable(view)
+        updateText()
+    }
+
+    /**
+     * Sets whether the post is scheduled. A scheduled post shows "Schedule" instead of "Toot",
+     * otherwise the only hint was the colour of the schedule icon.
+     */
+    fun setScheduled(scheduled: Boolean) {
+        this.scheduled = scheduled
+        updateText()
+    }
+
+    private fun updateText() {
+        if (!smallStyle) {
+            when {
+                statusVisibility == Status.Visibility.UNKNOWN -> { /* do nothing */ }
+                scheduled -> setText(R.string.action_send_scheduled)
+                statusVisibility == Status.Visibility.PUBLIC -> setText(R.string.action_send_public)
+                else -> setText(R.string.action_send)
             }
         }
 
-        when (visibility) {
+        if (scheduled) {
+            contentDescription = context.getString(R.string.action_schedule_post)
+            return
+        }
+
+        when (statusVisibility) {
             Status.Visibility.UNKNOWN -> null
             Status.Visibility.PUBLIC -> R.string.action_send_public_content_description
             Status.Visibility.UNLISTED -> R.string.action_send_unlisted_content_description
