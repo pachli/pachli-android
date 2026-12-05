@@ -20,6 +20,7 @@ package app.pachli.core.ui.preferences
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.pachli.core.designsystem.EmbeddedFontFamily
 import app.pachli.core.preferences.AppTheme
 import app.pachli.core.preferences.SharedPreferencesRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -37,10 +38,12 @@ import kotlinx.coroutines.flow.stateIn
 @Immutable
 data class PachliPreferences(
     val theme: AppTheme = AppTheme.AUTO_SYSTEM,
+    val fontFamily: EmbeddedFontFamily = EmbeddedFontFamily.DEFAULT,
 ) {
     companion object {
         fun from(sharedPreferences: SharedPreferencesRepository) = PachliPreferences(
             theme = sharedPreferences.appTheme,
+            fontFamily = sharedPreferences.fontFamily,
         )
     }
 }
