@@ -218,4 +218,5 @@
     <string name="action_show_dialog_with_all_collections">Kokoelmien toiminnot</string>
     <string name="title_show_all_collections_dialog">Valitse kokoelma</string>
     <string name="title_collection_show_action_dialog_fmt">Kokoelma %1$s</string>
+    <string name="action_reblog_uncaptioned">Tehosta (ilman kuvausta)</string>
 </resources>

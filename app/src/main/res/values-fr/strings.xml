@@ -29,8 +29,8 @@
     <string name="title_edit_profile">Modifier votre profil</string>
     <string name="post_sensitive_media_directions">Appuyer pour voir</string>
     <string name="footer_empty">Il n’y a aucun pouet ici pour l’instant. Glissez vers le bas pour actualiser !</string>
-    <string name="notification_reblog_format">&amp;lt;b&amp;gt;%1$s&amp;lt;/b&amp;gt; a partagé votre message</string>
-    <string name="notification_favourite_format">&amp;lt;b&amp;gt;%1$s&amp;lt;/b&amp;gt; a ajouté votre message à ses favoris</string>
+    <string name="notification_reblog_format">&lt;b&gt;%1$s&lt;/b&gt; a partagé votre message</string>
+    <string name="notification_favourite_format">&lt;b&gt;%1$s&lt;/b&gt; a ajouté votre message à ses favoris</string>
     <string name="notification_follow_format">&amp;lt;b&amp;gt;%1$s&amp;lt;/b&amp;gt; vous suit</string>
     <string name="report_username_format">Signaler @%1$s</string>
     <string name="report_comment_hint">Commentaires additionnels \?</string>
@@ -289,7 +289,7 @@
 \n
 \n Les notifications « push » ne seront pas affectées, mais vous pouvez revoir vos préférences de notification manuellement.</string>
     <string name="pref_title_notification_filter_subscriptions">Un compte auquel je suis abonné·e a publié un nouveau message</string>
-    <string name="notification_subscription_format">&amp;lt;b&amp;gt;%1$s&amp;lt;/b&amp;gt; vient de publier</string>
+    <string name="notification_subscription_format">&lt;b&gt;%1$s&lt;/b&gt; vient de publier</string>
     <string name="review_notifications">Examiner les notifications</string>
     <string name="notification_subscription_name">Nouveaux messages</string>
     <plurals name="error_upload_max_media_reached">
@@ -312,11 +312,11 @@
     <string name="pref_title_confirm_favourites">Demander confirmation avant de mettre en favoris</string>
     <string name="follow_requests_info">Bien que votre compte ne soit pas verrouillé, l’équipe de %1$s a pensé que vous voudriez valider manuellement les demandes de d’abonnement provenant de ces comptes.</string>
     <string name="pachli_compose_post_quicksetting_label">Rédiger un message</string>
-    <string name="notification_sign_up_format">&amp;lt;b&amp;gt;%1$s&amp;lt;/b&amp;gt; a créé un compte</string>
+    <string name="notification_sign_up_format">&lt;b&gt;%1$s&lt;/b&gt; a créé un compte</string>
     <string name="notification_sign_up_name">Nouveaux comptes</string>
     <string name="notification_sign_up_description">Notifications quand quelqu’un crée un nouveau compte</string>
     <string name="pref_title_notification_filter_sign_ups">Un nouveau compte a été créé</string>
-    <string name="notification_update_format">&amp;lt;b&amp;gt;%1$s&amp;lt;/b&amp;gt; a modifié son message</string>
+    <string name="notification_update_format">&lt;b&gt;%1$s&lt;/b&gt; a modifié son message</string>
     <string name="pref_title_notification_filter_updates">Un message avec lequel j’ai interagi est modifié</string>
     <string name="notification_update_name">Messages modifiés</string>
     <string name="notification_update_description">Notifications quand un message avec lequel vous avez interagi est modifié</string>
@@ -647,7 +647,7 @@
     <string name="search_operator_replies_all">En réponse ▾</string>
     <string name="search_operator_replies_replies_only">Que des réponses</string>
     <string name="search_operator_replies_no_replies">Exclure les réponses</string>
-    <string name="search_operator_replies_dialog_title">Inclure les messages en réponse ?</string>
+    <string name="search_operator_replies_dialog_title">Avec réponses ?</string>
     <string name="search_operator_replies_dialog_all">Tous les messages</string>
     <string name="search_operator_replies_dialog_replies_only">En réponse</string>
     <string name="search_operator_replies_dialog_no_replies">Sans réponses</string>
@@ -668,7 +668,7 @@
     <string name="search_operator_where_dialog_library_hint">Vos messages, partages, signets et les messages qui @vous mentionnent</string>
     <string name="search_operator_where_dialog_public">Messages publics</string>
     <string name="search_operator_where_dialog_public_hint">Les messages qui sont publics et peuvent être recherchés par le serveur</string>
-    <string name="upload_failed_msg_fmt">L\'envoi de la pièce jointe a échoué. L\'envoi sera tenté à nouveau quand vous enverrez le message. Si il échoue encore, le message sera enregistré comme brouillon.\n\nL\'erreur était : %1$s</string>
+    <string name="upload_failed_msg_fmt">L\'envoi de la pièce jointe a échoué. Il retentera quand vous enverrez le message. S\'il échoue encore, le message deviendra un brouillon.\n\nL\'erreur est : %1$s</string>
     <string name="pref_title_account_notification_filters">Filtre des notifications</string>
     <string name="pref_account_notification_filters_subtitle">Que faire des notifications de comptes…</string>
     <string name="pref_account_notification_filters_label_not_followed">… que vous ne suivez pas</string>
@@ -695,10 +695,10 @@
     <string name="compose_task_description_writing_post">Écrire un message</string>
     <string name="notification_severed_relationships_format">Relation avec &amp;lt;b&amp;gt;%1$s&amp;lt;/b&amp;gt; endommagée</string>
     <string name="notification_severed_relationships_domain_block_fmt">L\'administration de %1$s a bloqué &amp;lt;b&amp;gt;%2$s&amp;lt;/b&amp;gt;</string>
-    <string name="notification_severed_relationships_user_domain_block_fmt">Vous avez bloqué &amp;lt;b&amp;gt;%1$s&amp;lt;/b&amp;gt;</string>
+    <string name="notification_severed_relationships_user_domain_block_fmt">Vous avez bloqué &lt;b&gt;%1$s&lt;/b&gt;</string>
     <string name="notification_severed_relationships_account_suspension_fmt">L\'administration de %1$s a bloqué &amp;lt;b&amp;gt;%2$s&amp;lt;/b&amp;gt;</string>
     <string name="notification_severed_relationships_unknown_fmt">&amp;lt;b&amp;gt;%1$s&amp;lt;/b&amp;gt; est bloqué·e (raison inconnue)</string>
-    <string name="error_missing_edits">Votre serveur sait que ce message a été édité, mais n\'a pas de copie des modifications, donc elles ne peuvent pas vous être montrées.\n\nC\'est un &lt;a href=\"https://github.com/mastodon/mastodon/issues/25398\"&gt;Problème connu de Mastodon #25398&lt;/a&gt;.</string>
+    <string name="error_missing_edits">Ce message a été édité, mais votre serveur n\'a pas les modifications, qui ne peuvent pas vous être montrées.\n\nC\'est un <a href="https://github.com/mastodon/mastodon/issues/25398">Problème connu de Mastodon</a>.</string>
     <string name="filter_description_none">Montrer comme le reste</string>
     <string name="account_filter_placeholder_type_favourite_fmt">Une personne @&lt;b&gt;%1$s&lt;/b&gt; a mis votre message en signet</string>
     <string name="account_filter_placeholder_type_follow_fmt">Une personne @&lt;b&gt;%1$s&lt;/b&gt; vous suit</string>
@@ -738,7 +738,7 @@
     <string name="notification_collection_add_description">Notifications lors de l\'ajout à la collection d\'une autre personne</string>
     <string name="notification_collection_update_name">Collection mise à jour</string>
     <string name="notification_collection_update_description">Notifications lorsqu\'une collection où vous êtes est mise à jour</string>
-    <string name="notification_collection_add_format">&amp;lt;b&amp;gt;%1$s&amp;lt;/b&amp;gt; vous a ajouté à une collection</string>
+    <string name="notification_collection_add_format">&lt;b&gt;%1$s&lt;/b&gt; vous a ajouté à une collection</string>
     <string name="notification_collection_update_format">&amp;lt;b&amp;gt;%1$s&amp;lt;/b&amp;gt; a mis à jour une collection dans laquelle vous êtes</string>
     <string name="pref_labs_glide_use_image_decoder_title">Utiliser ImageDecoder au chargement d\'images</string>
     <string name="pref_labs_glide_user_image_decoder_on_summary">Peut améliorer les performances et l\'efficacité de la mémoire</string>
