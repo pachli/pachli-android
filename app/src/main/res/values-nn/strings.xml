@@ -701,8 +701,8 @@
     <string name="notification_collection_add_name">Lagt til i samling</string>
     <string name="notification_collection_update_name">Samling oppdatert</string>
     <string name="notification_collection_update_description">Varsel når ei samling du er i vert oppdatert</string>
-    <string name="notification_collection_add_format">&amp;lt;b&amp;gt;%1$s&amp;lt;/b&amp;gt; la deg til i ei samling</string>
-    <string name="notification_collection_update_format">&amp;lt;b&amp;gt;%1$s&amp;lt;/b&amp;gt; oppdaterte ei samling du er i</string>
+    <string name="notification_collection_add_format">&lt;b&gt;%1$s&lt;/b&gt; la deg til i ei samling</string>
+    <string name="notification_collection_update_format">&lt;b&gt;%1$s&lt;/b&gt; oppdaterte ei samling du er i</string>
     <string name="err_draft_error_no_external_files_dir">delt lagring er ikkje tilgjengeleg</string>
     <string name="err_draft_error_unknown_mime_type">vedlegget er av ukjend type: %1$s</string>
     <string name="err_draft_error_content_provider_crash">innhaldsleverandøren har nyleg hatt eit problem</string>
