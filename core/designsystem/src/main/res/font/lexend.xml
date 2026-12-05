@@ -9,6 +9,7 @@
         app:fontStyle="normal"
         app:fontWeight="200"
         app:font="@font/lexend_extralight" />
+
     <font
         app:fontStyle="normal"
         app:fontWeight="300"

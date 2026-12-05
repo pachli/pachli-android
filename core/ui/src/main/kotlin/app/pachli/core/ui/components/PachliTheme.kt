@@ -23,14 +23,15 @@ import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import app.pachli.core.designsystem.theme.AppTypography
 import app.pachli.core.designsystem.theme.PachliColors
 import app.pachli.core.designsystem.theme.blackMaterialScheme
 import app.pachli.core.designsystem.theme.blackPachliScheme
 import app.pachli.core.designsystem.theme.darkMaterialScheme
 import app.pachli.core.designsystem.theme.darkPachliScheme
+import app.pachli.core.designsystem.theme.getDynamicTypography
 import app.pachli.core.designsystem.theme.lightMaterialScheme
 import app.pachli.core.designsystem.theme.lightPachliScheme
+import app.pachli.core.designsystem.toFontFamily
 import app.pachli.core.preferences.AppTheme
 import app.pachli.core.ui.preferences.LocalPreferences
 import app.pachli.core.ui.preferences.PreferencesProvider
@@ -79,10 +80,12 @@ fun PachliTheme(
             AppTheme.AUTO_SYSTEM -> if (systemInDarkTheme) darkPachliScheme else lightPachliScheme
         }
 
+        val typography = getDynamicTypography(LocalPreferences.current.fontFamily.toFontFamily())
+
         CompositionLocalProvider(PachliColors provides pachliColorScheme) {
             MaterialTheme(
                 colorScheme = materialColorScheme,
-                typography = AppTypography,
+                typography = typography,
                 content = content,
             )
         }
@@ -101,7 +104,7 @@ fun PreviewPachliTheme(
     CompositionLocalProvider(PachliColors provides pachliColorScheme) {
         MaterialTheme(
             colorScheme = materialColorScheme,
-            typography = AppTypography,
+            typography = getDynamicTypography(),
             content = {
                 Surface(color = colorScheme.background, content = content)
             },
