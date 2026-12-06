@@ -18,11 +18,14 @@
 import app.pachli.libs
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.dsl.LibraryExtension
+import com.android.build.gradle.tasks.LegacyReportingTestSuiteTestTask
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.provider.Provider
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.invoke
+import org.gradle.kotlin.dsl.withType
 
 class AndroidComposeConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
@@ -101,6 +104,59 @@ class AndroidComposeConventionPlugin : Plugin<Project> {
                     group = "Verification"
                     description = "Update screenshots"
                     dependsOn("updateOrangeGoogleDebugScreenshotTestDefaultTestSuite")
+                }
+            }
+
+            /**
+             * Provider for whether the checked out working copy supports LFS.
+             *
+             * Provides empty string if the working copy supports LFS, otherwise
+             * a non-empty string with the reason.
+             */
+            val hasLfs: Provider<String> = providers.provider {
+                // Jujutsu doesn't support LFS, https://github.com/jj-vcs/jj/issues/80
+                val isJujutsuRepo = project.isolated.rootProject.projectDirectory.dir(".jj").asFile.exists()
+                if (isJujutsuRepo) {
+                    return@provider "Jujutsu repository, no LFS support"
+                }
+
+                // LFS must be installed...
+                val gitLfsVersionResult = providers.exec {
+                    commandLine("git", "lfs", "version")
+                    isIgnoreExitValue = true
+                }.result.get()
+                if (gitLfsVersionResult.exitValue != 0) {
+                    return@provider "'git lfs version' returned non-zero: ${gitLfsVersionResult.exitValue}"
+                }
+
+                // ... along with the LFS smudge filters.
+                val gitConfigResult = providers.exec {
+                    commandLine("git", "config", "filter.lfs.smudge")
+                    isIgnoreExitValue = true
+                }.result.get()
+
+                if (gitConfigResult.exitValue != 0) {
+                    return@provider "'git config filter.lfs.smudge' did not include LFS filters"
+                }
+
+                return@provider ""
+            }
+
+            // Hack: Disable updating screenshots if the checked-out repository
+            // does not have LFS support. There's no point, as the screenshots
+            // don't exist and can't be updated, it just causes the tests to fail
+            // locally.
+            tasks.withType<LegacyReportingTestSuiteTestTask>().configureEach {
+                if (name == "updateOrangeGoogleDebugScreenshotTestDefaultTestSuite") {
+                    onlyIf("Repository does not have LFS") {
+                        val reason = hasLfs.get()
+                        if (reason.isEmpty()) {
+                            true
+                        } else {
+                            logger.warn(reason)
+                            false
+                        }
+                    }
                 }
             }
         }
