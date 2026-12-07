@@ -668,7 +668,7 @@
     <string name="pref_default_audio_playback">Standard audioavspeling</string>
     <string name="notification_moderation_warnings_name">Moderasjonsåtvaringar</string>
     <string name="notification_moderation_warnings_description">Varsel om moderasjonsåtvaringar</string>
-    <string name="error_share_media">ingen mappe for å lagre mellombels medium finst</string>
+    <string name="error_share_media">fann inga mappe for å lagre mellombelse medium</string>
     <string name="filter_action_blur">Gøym vedlegg</string>
     <string name="filter_description_blur">Syn innhald, gøym vedlegg med eit varsel</string>
     <string name="action_move_up">Flytt oppover</string>
@@ -713,4 +713,12 @@
     <string name="search_operator_quote_dialog_all">Med eller utan hermingar</string>
     <string name="search_operator_quote_dialog_only">Berre innlegg med hermingar</string>
     <string name="search_operator_quote_dialog_no_quotes">Berre innlegg utan hermingar</string>
+    <string name="err_draft_error_mkdir_drafts_fmt">kunne ikkje opprette mappe for kladdar: %1$s</string>
+    <string name="pref_labs_glide_use_image_decoder_title">Bruk ImageDecoder for å laste bilde</string>
+    <string name="pref_labs_glide_user_image_decoder_on_summary">Kan gje betre yting og minnebruk</string>
+    <string name="pref_labs_glide_user_image_decoder_off_summary">Standard fram til Pachli 3.10.0</string>
+    <string name="pref_labs_glide_user_image_decoder_disabled_summary">Deaktivert for eldre versjonar enn Android 10</string>
+    <string name="ui_error_delete_scheduled_status_fmt">kunne ikkje slette det planlagde innlegget for å erstatte det: %1$s</string>
+    <string name="ui_error_sending_post_fmt">Kunne ikkje sende innlegg: %1$s</string>
+    <string name="ui_error_saving_post_fmt">Kunne ikkje lagre innlegg: %1$s</string>
 </resources>
