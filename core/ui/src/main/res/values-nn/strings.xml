@@ -208,4 +208,12 @@
     <string name="title_show_all_collections_dialog">Vel samling</string>
     <string name="title_collection_show_action_dialog_fmt">Samling %1$s</string>
     <string name="action_collection_remove_self">Fjern meg</string>
+    <plurals name="collection_item_n_more">
+        <item quantity="one">+ %1$d til</item>
+        <item quantity="other">+ %1$d til</item>
+    </plurals>
+    <plurals name="collection_content_description_accounts_is_member">
+        <item quantity="one">Inneheld éin konto (din).</item>
+        <item quantity="other">Inneheld %1$d kontoar, inklusive din.</item>
+    </plurals>
 </resources>
