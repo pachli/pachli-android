@@ -17,12 +17,16 @@
 
 package app.pachli.feature.about
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.pachli.core.common.util.versionName
 import app.pachli.core.data.repository.AccountManager
+import app.pachli.core.data.repository.Loadable
 import app.pachli.core.preferences.LinksToUnderline
 import app.pachli.core.preferences.SharedPreferencesRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -34,31 +38,53 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel
 class AboutFragmentViewModel @Inject constructor(
+    @ApplicationContext val context: Context,
     private val accountManager: AccountManager,
     private val sharedPreferencesRepository: SharedPreferencesRepository,
 ) : ViewModel() {
+
     /**
-     * @property username Active account's username.
-     * @property domain Active account's domain.
+     * @property versionName Pachli version name, e.g., "3.11.0"
+     * @property underlineLinks True if links should be underlined.
+     * @property customInstance Build Config "customInstance" flavour
+     * value. Empty if no custom instance was defined.
+     * @property accountInfo Information about the user's account.
+     */
+    internal data class UiState(
+        val versionName: String,
+        val underlineLinks: Boolean,
+        val customInstance: String,
+        val accountInfo: Loadable<AccountInfo> = Loadable.Loading,
+    )
+
+    /**
+     * Information about the user's account.
+     *
+     * @property username Username.
+     * @property domain Domain.
      * @property serverVersion Server's version string, as reported by the server.
      */
-    data class UiState(
+    internal data class AccountInfo(
         val username: String,
         val domain: String,
         val serverVersion: String,
     )
 
-    val linksToUnderline: Set<LinksToUnderline>
-        get() = sharedPreferencesRepository.linksToUnderline
-
     private val pachliAccountId = MutableSharedFlow<Long>(replay = 1)
 
-    val uiState = pachliAccountId.flatMapLatest {
+    internal val uiState = pachliAccountId.flatMapLatest {
         accountManager.getPachliAccountFlow(it).filterNotNull().map { pachliAccount ->
             UiState(
-                username = pachliAccount.config.username,
-                domain = pachliAccount.config.domain,
-                serverVersion = pachliAccount.server.rawVersion,
+                versionName = versionName(context),
+                underlineLinks = sharedPreferencesRepository.linksToUnderline.contains(LinksToUnderline.LINKS),
+                customInstance = BuildConfig.CUSTOM_INSTANCE,
+                accountInfo = Loadable.Loaded(
+                    AccountInfo(
+                        username = pachliAccount.config.username,
+                        domain = pachliAccount.config.domain,
+                        serverVersion = pachliAccount.server.rawVersion,
+                    ),
+                ),
             )
         }
     }.stateIn(

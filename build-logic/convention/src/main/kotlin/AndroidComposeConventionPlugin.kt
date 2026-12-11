@@ -34,6 +34,26 @@ class AndroidComposeConventionPlugin : Plugin<Project> {
                 apply("org.jetbrains.kotlin.plugin.compose")
             }
 
+            // Add general dependencies for Compose.
+            //
+            // `androidTest` dependencies are different for the app and
+            // libraries.
+            dependencies {
+                val composeBom = platform(libs.findLibrary("androidx.compose.bom").get())
+                add("implementation", composeBom)
+                add("androidTestImplementation", composeBom)
+                add("testImplementation", composeBom)
+
+                // UI previews (@Preview, etc), https://developer.android.com/develop/ui/compose/tooling/previews
+                add("debugImplementation", libs.findLibrary("androidx.compose.ui.tooling").get())
+                add("implementation", libs.findLibrary("androidx.compose.ui.tooling.preview").get())
+
+                // Dependencies for testing: https://developer.android.com/develop/ui/compose/testing
+                // See the configurations for the application and library for more.
+                add("debugImplementation", libs.findLibrary("androidx.compose.ui.test.manifest").get())
+                add("debugImplementation", libs.findLibrary("androidx.runtime.tracing").get())
+            }
+
             when {
                 pluginManager.hasPlugin("com.android.application") -> {
                     configure<ApplicationExtension> {
@@ -56,10 +76,26 @@ class AndroidComposeConventionPlugin : Plugin<Project> {
                             }
                         }
                     }
+
+                    dependencies {
+                        // Dependencies for testing: https://developer.android.com/develop/ui/compose/testing
+                        //
+                        // The app can use `androidTestImplementation` because
+                        // the app tests enable all variants so variant
+                        // selection works properly.
+                        add("androidTestImplementation", libs.findLibrary("androidx.compose.ui.test.junit4").get())
+                        add("androidTestImplementation", libs.findLibrary("espresso.core").get())
+                        add("androidTestImplementation", libs.findLibrary("androidx.test.junit").get())
+                        add("androidTestImplementation", libs.findLibrary("truth").get())
+                    }
                 }
 
                 pluginManager.hasPlugin("com.android.library") -> {
                     configure<LibraryExtension> {
+                        buildFeatures {
+                            compose = true
+                        }
+
                         testOptions {
                             screenshotTests.create("screenshotTest") {
                                 engineVersion = libs.findVersion("compose-screenshot").get().toString()
@@ -72,27 +108,21 @@ class AndroidComposeConventionPlugin : Plugin<Project> {
                             }
                         }
                     }
+
+                    dependencies {
+                        // Dependencies for testing: https://developer.android.com/develop/ui/compose/testing
+                        //
+                        // Libraries are normally fixed to the `debug` variant,
+                        // and `androidTestImplementation` dependencies aren't
+                        // visible. So these dependencies, where the test source
+                        // is in `src/androidTestOrangeGoogle`, need to
+                        // explicitly be `androidTestOrangeImplementation`.
+                        add("androidTestOrangeImplementation", libs.findLibrary("androidx.compose.ui.test.junit4").get())
+                        add("androidTestOrangeImplementation", libs.findLibrary("espresso.core").get())
+                        add("androidTestOrangeImplementation", libs.findLibrary("androidx.test.junit").get())
+                        add("androidTestOrangeImplementation", libs.findLibrary("truth").get())
+                    }
                 }
-            }
-
-            dependencies {
-                val composeBom = platform(libs.findLibrary("androidx.compose.bom").get())
-                add("implementation", composeBom)
-                add("androidTestImplementation", composeBom)
-                add("testImplementation", composeBom)
-
-                // UI previews (@Preview, etc), https://developer.android.com/develop/ui/compose/tooling/previews
-                add("debugImplementation", libs.findLibrary("androidx.compose.ui.tooling").get())
-                add("implementation", libs.findLibrary("androidx.compose.ui.tooling.preview").get())
-
-                // Dependencies for testing: https://developer.android.com/develop/ui/compose/testing
-                add("androidTestImplementation", libs.findLibrary("androidx.compose.ui.test.junit4").get())
-                add("debugImplementation", libs.findLibrary("androidx.compose.ui.test.manifest").get())
-                add("debugImplementation", libs.findLibrary("androidx.runtime.tracing").get())
-
-                add("androidTestImplementation", libs.findLibrary("espresso.core").get())
-                add("androidTestImplementation", libs.findLibrary("androidx.test.junit").get())
-                add("androidTestImplementation", libs.findLibrary("truth").get())
             }
 
             if ("precommit" in tasks.names) {

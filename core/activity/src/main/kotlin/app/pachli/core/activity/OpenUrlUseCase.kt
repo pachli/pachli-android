@@ -24,6 +24,7 @@ import android.graphics.Color
 import android.net.Uri
 import androidx.browser.customtabs.CustomTabColorSchemeParams
 import androidx.browser.customtabs.CustomTabsIntent
+import androidx.compose.ui.platform.UriHandler
 import androidx.core.net.toUri
 import app.pachli.core.preferences.SharedPreferencesRepository
 import com.google.android.material.color.MaterialColors
@@ -36,6 +37,26 @@ import timber.log.Timber
  * Open's a URL, defaulting to respecting the user's preference for whether or not
  * to use Custom Tabs.
  *
+ * Implements [UriHandler] so this can be used as a
+ * [LocalUriHandler][androidx.compose.ui.platform.LocalUriHandler].
+ *
+ * ```kotlin
+ * @Inject
+ * lateinit var openUrl: OpenUrlUseCase
+ *
+ * // ...
+ *
+ * setContent {
+ *     PachliTheme {
+ *         CompositionLocalProvider(LocalUriHandler provides openUrl) {
+ *              SomeScreen(/* ... */ ) {
+ *                  // ...
+ *              }
+ *         }
+ *     }
+ * }
+ * ```
+ *
  * @see [OpenUrlUseCase.invoke]
  */
 // Can't launch other activities with an ApplicationContext so this is scoped to
@@ -44,7 +65,7 @@ import timber.log.Timber
 class OpenUrlUseCase @Inject constructor(
     @ActivityContext val context: Context,
     private val sharedPreferencesRepository: SharedPreferencesRepository,
-) {
+) : UriHandler {
     /**
      * Open [url], possibly in a Custom Tab depending on [useCustomTab].
      *
@@ -110,5 +131,9 @@ class OpenUrlUseCase @Inject constructor(
         } catch (e: ActivityNotFoundException) {
             Timber.w(e, "Activity was not found for intent, %s", intent)
         }
+    }
+
+    override fun openUri(uri: String) {
+        invoke(uri)
     }
 }

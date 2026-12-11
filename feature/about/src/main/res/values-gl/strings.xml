@@ -63,5 +63,5 @@
     <string name="notitication_log_filter_dialog_title">Mostrar prioridade no rexistro</string>
     <string name="notification_details_usage_event_label">Android pode limitar a actividade en segundo plano das aplicacións. Esta lista mostra o xeito en que Pachli estivo limitada nos últimos 3 días, con orde cronolóxica.</string>
     <string name="notification_details_standby_bucket_restricted">Restrinxida. Unha vez ao día</string>
-    <string name="about_nivenly_foundation">Pachli é un proxecto da <a href="https://nivenly.org">Nivenly Foundation</a>.</string>
+    <string name="about_nivenly_foundation">Pachli é un proxecto da &lt;a href="https://nivenly.org"&gt;Nivenly Foundation&lt;/a&gt;.</string>
 </resources>

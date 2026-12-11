@@ -285,6 +285,11 @@ val ColorScheme.androidAttrTextColorPrimary: Color
     @ReadOnlyComposable
     get() = onSurface
 
+val ColorScheme.androidAttrTextColorTertiary: Color
+    @Composable
+    @ReadOnlyComposable
+    get() = onSurfaceVariant
+
 /** Equivalent to android.R.attr.colorAccent. */
 val ColorScheme.androidAttrColorAccent: Color
     @Composable
