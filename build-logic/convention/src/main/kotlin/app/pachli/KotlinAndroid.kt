@@ -122,7 +122,7 @@ internal fun Project.configureKotlinAndroid(
         // Everything needs this, even if it doesn't directly use Compose.
         // Without it, a module cannot use a dependency that provides an `api`
         // dependency on a Compose module, because the Gradle configuration
-        // cache doesn't store the BOM. E.g., see the `api` dependncies in
+        // cache doesn't store the BOM. E.g., see the `api` dependencies in
         // core.designsystem.
         val composeBom = platform(libs.findLibrary("androidx.compose.bom").get())
         add("implementation", composeBom)
