@@ -528,7 +528,7 @@ class ComposeActivity :
         val subject = intent.getStringExtra(Intent.EXTRA_SUBJECT)
         val text = intent.getStringExtra(Intent.EXTRA_TEXT).orEmpty()
         val shareBody = if (!subject.isNullOrBlank() && subject !in text) {
-            subject + '\n' + text
+            subject + "\n\n" + text
         } else {
             text
         }
