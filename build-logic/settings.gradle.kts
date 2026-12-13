@@ -17,13 +17,19 @@
 
 dependencyResolutionManagement {
     repositories {
-        google()
-        gradlePluginPortal()
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
         // Try and download from the Google-hosted Maven mirror first,
         // to limit 429s from Maven Central.
         maven("https://maven-central.storage-download.googleapis.com/maven2/") {
             name = "MavenCentralGoogleMirror"
         }
+        gradlePluginPortal()
         mavenCentral()
     }
     versionCatalogs {
