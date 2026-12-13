@@ -188,7 +188,7 @@ apollo-runtime = { module = "com.apollographql.apollo:apollo-runtime", version.r
 blurview = { module = "com.github.Dimezis:BlurView", version.ref = "blurview" }
 composeunstyled = { module = "com.composables:composeunstyled", version.ref = "composeunstyled" }
 conscrypt-android = { module = "org.conscrypt:conscrypt-android", version.ref = "conscrypt" }
-desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar_jdk_libs" }
+desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs_nio", version.ref = "desugar_jdk_libs" }
 diffx = { module = "org.pageseeder.diffx:pso-diffx", version.ref = "diffx" }
 espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "espresso" }
 filemojicompat-core = { module = "de.c1710:filemojicompat", version.ref = "filemoji-compat" }
