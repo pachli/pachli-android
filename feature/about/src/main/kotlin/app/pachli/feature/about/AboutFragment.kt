@@ -32,8 +32,6 @@ import app.pachli.core.common.extensions.viewBinding
 import app.pachli.core.common.util.unsafeLazy
 import app.pachli.core.ui.ClipboardUseCase
 import app.pachli.core.ui.components.PachliTheme
-import app.pachli.core.ui.extensions.InsetType
-import app.pachli.core.ui.extensions.applyWindowInsets
 import app.pachli.feature.about.databinding.FragmentAboutBinding
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -56,7 +54,6 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
         super.onViewCreated(view, savedInstanceState)
 
         binding.composeView.apply {
-            applyWindowInsets(bottom = InsetType.PADDING)
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
 
             setContent {
@@ -66,10 +63,10 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
                     CompositionLocalProvider(LocalUriHandler provides openUrl) {
                         AboutScreen(
                             uiState = { uiState.value },
-                            modifier = Modifier.fillMaxSize(),
                             onCopyToClipboard = { text ->
                                 clipboard.copyTextTo(text, R.string.about_copied, "Pachli version information")
                             },
+                            modifier = Modifier.fillMaxSize(),
                         )
                     }
                 }

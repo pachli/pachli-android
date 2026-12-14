@@ -26,11 +26,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -91,8 +94,8 @@ import com.composeunstyled.rememberScrollbarState
 @Composable
 internal fun AboutScreen(
     uiState: () -> AboutFragmentViewModel.UiState?,
+    onCopyToClipboard: (String) -> Unit,
     modifier: Modifier = Modifier,
-    onCopyToClipboard: (String) -> Unit = {},
 ) {
     Surface(
         modifier = modifier,
@@ -100,7 +103,10 @@ internal fun AboutScreen(
         contentColor = MaterialTheme.colorScheme.androidAttrTextColorTertiary,
     ) {
         SelectionContainer {
-            AboutContent(uiState, onCopyToClipboard = onCopyToClipboard)
+            AboutContent(
+                uiState,
+                onCopyToClipboard = onCopyToClipboard,
+            )
         }
     }
 }
@@ -118,8 +124,8 @@ internal fun AboutScreen(
 @Composable
 private fun AboutContent(
     uiState: () -> AboutFragmentViewModel.UiState?,
+    onCopyToClipboard: (String) -> Unit,
     modifier: Modifier = Modifier,
-    onCopyToClipboard: (String) -> Unit = {},
 ) {
     val uiState = uiState() ?: return
 
@@ -138,24 +144,24 @@ private fun AboutContent(
     val scrollState = rememberScrollState()
     val scrollbarState = rememberScrollbarState(scrollState)
 
-    Box {
+    Box(modifier) {
         Column(
-            modifier = modifier
+            modifier = Modifier
                 .fillMaxSize()
                 .widthIn(max = 600.dp)
                 .padding(
                     start = dimensionResource(app.pachli.core.designsystem.R.dimen.text_content_margin),
-                    top = 16.dp,
                     end = dimensionResource(app.pachli.core.designsystem.R.dimen.text_content_margin),
-                    bottom = 16.dp,
+                    bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
                 )
                 .verticalScroll(scrollState),
-
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             Text(
                 text = version,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 16.dp),
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.titleLarge,
             )
@@ -274,7 +280,7 @@ private fun AboutContent(
             // TODO: Hack to ensure the button above clears the navigation bars.
             // Necessary while the "About" code is a mix of Fragments and Compose.
             // When it's all Compose then Compose edge-to-edge support can be used.
-            Spacer(Modifier.navigationBarsPadding())
+            Spacer(Modifier.requiredHeight(WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()))
         }
 
         VerticalScrollbar(
@@ -303,6 +309,7 @@ internal fun PreviewAboutScreen() {
                     ),
                 )
             },
+            onCopyToClipboard = {},
         )
     }
 }
