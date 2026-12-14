@@ -17,32 +17,24 @@
 
 package app.pachli.feature.about
 
-import android.os.Build
 import android.os.Bundle
-import android.text.SpannableStringBuilder
-import android.text.method.LinkMovementMethod
-import android.text.style.URLSpan
-import android.text.util.Linkify
 import android.view.View
-import android.widget.TextView
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.pachli.core.activity.OpenUrlUseCase
-import app.pachli.core.common.extensions.hide
-import app.pachli.core.common.extensions.show
 import app.pachli.core.common.extensions.viewBinding
 import app.pachli.core.common.util.unsafeLazy
-import app.pachli.core.common.util.versionName
-import app.pachli.core.preferences.LinksToUnderline
 import app.pachli.core.ui.ClipboardUseCase
-import app.pachli.core.ui.MaybeUnderlineURLSpan
-import app.pachli.core.ui.extensions.InsetType
-import app.pachli.core.ui.extensions.applyWindowInsets
+import app.pachli.core.ui.components.PachliTheme
 import app.pachli.feature.about.databinding.FragmentAboutBinding
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
-import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class AboutFragment : Fragment(R.layout.fragment_about) {
@@ -59,71 +51,28 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
     private val pachliAccountId by unsafeLazy { requireArguments().getLong(ARG_PACHLI_ACCOUNT_ID) }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        binding.root.applyWindowInsets(bottom = InsetType.PADDING)
+        super.onViewCreated(view, savedInstanceState)
 
-        val version = getString(
-            R.string.about_app_version,
-            getString(
-                R.string.app_name,
-            ),
-            versionName(requireContext()),
-        )
+        binding.composeView.apply {
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
 
-        binding.versionTextView.text = version
+            setContent {
+                val uiState = viewModel.uiState.collectAsStateWithLifecycle(null)
 
-        val deviceInfo = getString(
-            R.string.about_device_info,
-            Build.MANUFACTURER,
-            Build.MODEL,
-            Build.VERSION.RELEASE,
-            Build.VERSION.SDK_INT,
-        )
-        binding.deviceInfo.text = deviceInfo
-
-        lifecycleScope.launch {
-            viewModel.uiState.collect { uiState ->
-                if (uiState == null) {
-                    binding.accountInfoTitle.hide()
-                    binding.accountInfo.hide()
-                    binding.copyDeviceInfo.hide()
-                    return@collect
+                PachliTheme {
+                    CompositionLocalProvider(LocalUriHandler provides openUrl) {
+                        AboutScreen(
+                            uiState = { uiState.value },
+                            onCopyToClipboard = { text ->
+                                clipboard.copyTextTo(text, R.string.about_copied, "Pachli version information")
+                            },
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
                 }
-
-                binding.accountInfo.text = getString(
-                    R.string.about_account_info,
-                    uiState.username,
-                    uiState.domain,
-                    uiState.serverVersion,
-                )
-                binding.accountInfoTitle.show()
-                binding.accountInfo.show()
-                binding.copyDeviceInfo.show()
             }
-        }
 
-        viewModel.setPachliAccountId(pachliAccountId)
-
-        if (BuildConfig.CUSTOM_INSTANCE.isBlank()) {
-            binding.aboutPoweredBy.hide()
-        }
-
-        val underlineUrls = viewModel.linksToUnderline.contains(LinksToUnderline.LINKS)
-
-        binding.aboutNivenlyFoundation.convertUrlSpanToMaybeUnderlineUrlSpan(underlineUrls, openUrl::invoke)
-        binding.aboutLicenseInfoTextView.addLinks(Linkify.WEB_URLS)
-        binding.aboutLicenseInfoTextView.convertUrlSpanToMaybeUnderlineUrlSpan(underlineUrls, openUrl::invoke)
-        binding.aboutWebsiteInfoTextView.addLinks(Linkify.WEB_URLS)
-        binding.aboutWebsiteInfoTextView.convertUrlSpanToMaybeUnderlineUrlSpan(underlineUrls, openUrl::invoke)
-        binding.aboutBugsFeaturesInfoTextView.addLinks(Linkify.WEB_URLS)
-        binding.aboutBugsFeaturesInfoTextView.convertUrlSpanToMaybeUnderlineUrlSpan(underlineUrls, openUrl::invoke)
-
-        binding.appProfileButton.setOnClickListener {
-            openUrl(BuildConfig.SUPPORT_ACCOUNT_URL)
-        }
-
-        binding.copyDeviceInfo.setOnClickListener {
-            val text = "$version\n\nDevice:\n\n$deviceInfo\n\nAccount:\n\n${binding.accountInfo.text}"
-            clipboard.copyTextTo(text, R.string.about_copied, "Pachli version information")
+            viewModel.setPachliAccountId(pachliAccountId)
         }
     }
 
@@ -138,39 +87,4 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
             }
         }
     }
-}
-
-/**
- * Calls [Linkify.addLinks] on [text][TextView.text], applying [mask][Linkify.addLinks].
- *
- * @param mask Mask to define which kinds of links will be searched.
- */
-internal fun TextView.addLinks(mask: Int) {
-    SpannableStringBuilder(text).apply {
-        Linkify.addLinks(this, mask)
-        text = this
-    }
-}
-
-/**
- * Converts [URLSpan] in [text][TextView.text] to [MaybeUnderlineURLSpan].
- *
- * @param underlineUrls True if the URLs should be underlined.
- * @param openUrl Function to call when the URL is clicked.
- */
-internal fun TextView.convertUrlSpanToMaybeUnderlineUrlSpan(underlineUrls: Boolean, openUrl: (String) -> Unit) {
-    SpannableStringBuilder(text).apply {
-        getSpans(0, this.length, URLSpan::class.java).forEach { span ->
-            val start = getSpanStart(span)
-            val end = getSpanEnd(span)
-            val flags = getSpanFlags(span)
-            val replacement = MaybeUnderlineURLSpan(underlineUrls, span.url, openUrl)
-            removeSpan(span)
-            setSpan(replacement, start, end, flags)
-        }
-
-        text = this
-    }
-    linksClickable = true
-    movementMethod = LinkMovementMethod.getInstance()
 }

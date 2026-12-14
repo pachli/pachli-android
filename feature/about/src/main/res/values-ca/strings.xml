@@ -67,7 +67,7 @@
     <string name="notification_log_method_pusherror">UnifiedPush està habilitat, però s\'ha produït un error: %1$s</string>
     <string name="notification_log_download_failed">No s\'ha pogut baixar: %1$s</string>
     <string name="notitication_log_filter_dialog_title">Mostra prioritats del registre</string>
-    <string name="about_nivenly_foundation">Pachli és un projecte de la <a href="https://nivenly.org">Fundació Nivenly</a>.</string>
+    <string name="about_nivenly_foundation">Pachli és un projecte de la &lt;a href="https://nivenly.org"&gt;Fundació Nivenly&lt;/a&gt;.</string>
     <string name="about_notifications">Notificacions</string>
     <string name="about_database">Base de dades</string>
     <string name="about_workers">Treballadors</string>

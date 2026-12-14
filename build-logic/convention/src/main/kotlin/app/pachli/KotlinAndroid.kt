@@ -117,6 +117,18 @@ internal fun Project.configureKotlinAndroid(
     configureKotlin<KotlinAndroidProjectExtension>()
 
     dependencies {
+        // Compose BOM
+        //
+        // Everything needs this, even if it doesn't directly use Compose.
+        // Without it, a module cannot use a dependency that provides an `api`
+        // dependency on a Compose module, because the Gradle configuration
+        // cache doesn't store the BOM. E.g., see the `api` dependencies in
+        // core.designsystem.
+        val composeBom = platform(libs.findLibrary("androidx.compose.bom").get())
+        add("implementation", composeBom)
+        add("androidTestImplementation", composeBom)
+        add("testImplementation", composeBom)
+
         add("coreLibraryDesugaring", libs.findLibrary("desugar.jdk.libs").get())
         add("robolectricSdk", libs.findLibrary("robolectric.android.all").get())
     }

@@ -37,7 +37,7 @@
     <string name="notification_details_ntfy_exempt_help">NTFY nie jest wyłączone z optymalizacji baterii. System może opóźniać powiadomienia, gdy ekran jest wyłączony.</string>
     <string name="notification_log_title">Dziennik</string>
     <string name="notification_log_method_pusherror">UnifiedPush jest włączony, ale napotkał błąd: %1$s</string>
-    <string name="about_nivenly_foundation">Pachli jest projektem <a href="https://nivenly.org">Nivenly Foundation</a>.</string>
+    <string name="about_nivenly_foundation">Pachli jest projektem &lt;a href="https://nivenly.org"&gt;Nivenly Foundation&lt;/a&gt;.</string>
     <string name="notification_details_any_account_needs_migration">Czy wszystkie konta mają zakres \'push\' OAuth?</string>
     <string name="notification_details_accounts_unified_push_subscription_help">Jedno lub więcej kont nie mogło zaktualizować swojej subskrypcji UnifiedPush i nie będzie otrzymywać powiadomień.</string>
     <string name="notification_details_notifications_enabled_help">Powiadomienia nie są włączone dla żadnego z twoich kont. Zmień to w Preferencje konta &gt; Powiadomienia. Do tego czasu wszystkie powiadomienia są wyłączone.</string>

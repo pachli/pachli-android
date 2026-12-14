@@ -59,7 +59,7 @@
     <string name="notification_details_workers_help">Šīs ir strādņu, kas iegūst jaunus paziņojumus, saraksts. Tajā vajadzētu būt vienam, stāvoklim vajadzētu būt RUNNING vai ENQUEUED, un tam vajadzētu būt paredzēts darboties tuvāko 15 minūšu laikā.</string>
     <string name="notification_details_last_fetch_help">Neatkarīgi no paziņojumu piegādes veida, šis katram kontam rāda, kad notika pēdējā iegūšana, vai tā bija sekmīga un kļūdas ziņojumu, ja pieprasījums neizdevās.</string>
     <string name="notification_details_usage_event_label">Android var ierobežot, ko lietotnes var darīt fonā. Šajā sarakstā ir uzskaitīts, kā Pachli tika ierobežota pēdējo trīs dienu laikā, sākot ar visjaunāko.</string>
-    <string name="about_nivenly_foundation">Pachli ir <a href="https://nivenly.org">Nivenly Foundation</a> projekts.</string>
+    <string name="about_nivenly_foundation">Pachli ir &lt;a href="https://nivenly.org"&gt;Nivenly Foundation&lt;/a&gt; projekts.</string>
     <string name="about_notifications">Paziņojumi</string>
     <string name="about_database">Datubāze</string>
     <string name="database_table_sizes">Tabulu izmēri</string>

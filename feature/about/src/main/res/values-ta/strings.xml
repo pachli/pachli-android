@@ -61,7 +61,7 @@
     <string name="notification_log_method_pusherror">யுனிஃபைட்புச் இயக்கப்பட்டது ஆனால் பிழை இருந்தது: %1$s</string>
     <string name="notification_log_download_failed">பதிவிறக்கம் தோல்வியுற்றது: %1$s</string>
     <string name="notitication_log_filter_dialog_title">பதிவு முன்னுரிமைகளைக் காட்டு</string>
-    <string name="about_nivenly_foundation">பச்ச்லி ஒரு <a href="https://nivenly.org">நிவேனி அறக்கட்டளை</a> திட்டமாகும்.</string>
+    <string name="about_nivenly_foundation">பச்ச்லி ஒரு &lt;a href="https://nivenly.org"&gt;நிவேனி அறக்கட்டளை&lt;/a&gt; திட்டமாகும்.</string>
     <string name="about_notifications">அறிவிப்புகள்</string>
     <string name="about_database">தரவுத்தளம்</string>
     <string name="about_workers">தொழிலாளர்கள்</string>

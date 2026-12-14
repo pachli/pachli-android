@@ -19,6 +19,7 @@ import com.android.build.gradle.internal.tasks.factory.dependsOn
 
 plugins {
     alias(libs.plugins.pachli.android.library)
+    alias(libs.plugins.pachli.android.compose)
     alias(libs.plugins.pachli.android.hilt)
     alias(libs.plugins.aboutlibraries)
 }
@@ -57,6 +58,13 @@ val copyPrivacyPolicy =
 afterEvaluate { tasks.named("preBuild").dependsOn(copyPrivacyPolicy) }
 
 tasks.clean { delete("src/main/assets/PRIVACY.md") }
+
+// Fixes error: "Duplicate class org.intellij.lang.annotations.Language"
+configurations {
+    androidTestImplementation {
+        exclude(group = "org.jetbrains", module = "annotations")
+    }
+}
 
 dependencies {
     implementation(projects.core.activity)

@@ -11,6 +11,11 @@
     <dimen name="account_avatar_margin">14dp</dimen>
     <dimen name="tab_page_margin">16dp</dimen>
     <dimen name="status_line_margin_start">36dp</dimen>
+    <!--
+        Vertical margin between text and the container enclosing it.
+
+        E.g., inside a button, or a container like a Compose Column.
+         -->
     <dimen name="text_content_margin">16dp</dimen>
     <dimen name="status_sensitive_media_button_padding">5dp</dimen>
 
