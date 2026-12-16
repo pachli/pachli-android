@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="error_network">Une erreur réseau s’est produite ! Veuillez vérifier votre connexion puis réessayez !</string>
+    <string name="error_network">Une erreur réseau s’est produite. Veuillez vérifier votre connexion et réessayer.</string>
     <string name="error_generic">Une erreur s’est produite.</string>
     <string name="message_empty">Rien ici.</string>
     <string name="action_retry">Réessayer</string>
@@ -16,7 +16,7 @@
     <string name="title_hashtags_dialog">Hashtags</string>
     <string name="title_mentions_dialog">Mentions</string>
     <string name="button_continue">Continuer</string>
-    <string name="action_logout_confirm">Êtes-vous certain·e· de vouloir déconnecter le compte %1$s ?</string>
+    <string name="action_logout_confirm">Cela supprimera toute données locale du compte %1$s, dont les brouillons et préférences.\n\nCela ne supprime pas votre compte sur le serveur.</string>
     <string name="add_account_name">Ajouter un compte</string>
     <string name="action_logout">Déconnexion</string>
     <string name="poll_vote">Voter</string>
@@ -190,7 +190,7 @@
     <string name="duration_365_days">365 jours</string>
     <string name="action_add_to_tab">Ajouter à l\'onglet</string>
     <string name="action_add_to_tab_success">« %1$s » ajouté aux onglets</string>
-    <string name="pref_summary_none">Aucun(e)</string>
+    <string name="pref_summary_none">Aucun</string>
     <string name="follower_count_fmt">&lt;b&gt;%1$s&lt;/b&gt; suivi·e·s</string>
     <string name="follows_count_fmt">&lt;b&gt;%1$s&lt;/b&gt; abonné·e·s</string>
     <string name="statuses_count_fmt">&lt;b&gt;%1$s&lt;/b&gt; messages</string>
