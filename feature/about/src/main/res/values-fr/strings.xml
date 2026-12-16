@@ -5,9 +5,7 @@
     <string name="about_pachli_license">Pachli est une application libre et open source.
         Elle est publiée sous licence publique générale GNU version 3.
         Vous pouvez consulter la licence ici : https://www.gnu.org/licenses/gpl-3.0.fr.html</string>
-    <string name="about_project_site">      Site du projet :\n
-      https://pachli.app
-    </string>
+    <string name="about_project_site">Site du projet : https://pachli.app</string>
     <string name="about_bug_feature_request_site">      Rapports d’anomalies &amp; demandes de fonctionnalités :\n
       https://github.com/pachli/pachli-android/issues
     </string>
@@ -81,7 +79,7 @@
     <string name="notification_details_ntfy_exempt_help">NTFY n\'est pas exclu des optimisations de batterie. Android pourrait retarder les notifications lorsque l\'écran est éteint.</string>
     <string name="notification_details_pull_section">Récupérer les notifications avec des agents périodiques</string>
     <string name="notification_details_pachli_exempt">Pachli est exclu des optimisations de batterie ?</string>
-    <string name="about_nivenly_foundation">Pachli est un projet de la &lt;a href=https://nivenly.org&gt;Fondation Nivenly&lt;/a&gt;.</string>
+    <string name="about_nivenly_foundation">Pachli est un projet de la &lt;a href=\"https://nivenly.org\"&gt;Fondation Nivenly&lt;/a&gt;.</string>
     <string name="about_workers">Processus</string>
     <string name="workers_prune_cached_media_help">Ceci est la liste des processus qui nettoient les médias cachés. Il devrait y en avoir un, son état devrait être RUNNING ou ENQUEUED, et il devrait être programmé pour être exécuté dans moins de 12 heures.</string>
     <string name="workers_prune_cache_help">Ceci est la liste des processus qui nettoient les informations en cache à propos des messages et des auteurices. Il devrait y en avoir un, son état devrait être RUNNING ou ENQUEUED, et il devrait être programmé pour être exécuté dans moins de 12 heures.</string>
