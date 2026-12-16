@@ -26,7 +26,7 @@ import androidx.paging.filter
 import androidx.paging.map
 import app.pachli.R
 import app.pachli.core.common.PachliError
-import app.pachli.core.common.extensions.throttleFirst
+import app.pachli.core.common.extensions.throttleFirstBy
 import app.pachli.core.data.model.ContentFilterModel
 import app.pachli.core.data.model.IStatusViewData
 import app.pachli.core.data.model.NotificationViewData
@@ -526,7 +526,7 @@ class NotificationsViewModel @AssistedInject constructor(
         // Handle NotificationAction.*
         viewModelScope.launch {
             uiAction.filterIsInstance<NotificationAction>()
-                .throttleFirst()
+                .throttleFirstBy({ it::class })
                 .collect { action ->
                     val result = when (action) {
                         is NotificationAction.AcceptFollowRequest ->
@@ -544,7 +544,7 @@ class NotificationsViewModel @AssistedInject constructor(
         // Handle StatusAction.*
         viewModelScope.launch {
             uiAction.filterIsInstance<FallibleStatusAction>()
-                .throttleFirst() // avoid double-taps
+                .throttleFirstBy({ it::class })
                 .collect { action ->
                     val result = when (action) {
                         is FallibleStatusAction.Bookmark -> statusRepository.bookmark(
@@ -583,7 +583,7 @@ class NotificationsViewModel @AssistedInject constructor(
 
         viewModelScope.launch {
             uiAction.filterIsInstance<FallibleCollectionAction>()
-                .throttleFirst()
+                .throttleFirstBy({ it::class })
                 .collect { action ->
                     val result = when (action) {
                         is FallibleCollectionAction.Revoke -> onRevokeCollection(action)

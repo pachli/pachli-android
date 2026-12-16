@@ -82,6 +82,56 @@ fun <T> Flow<T>.throttleFirst(
     }
 }
 
+/**
+ * Returns a flow that mirrors the original flow, but filters out values that
+ * occur within [timeout] of the previously emitted value, iff the value is
+ * identical to the previous value, as determined by [keySelector] and
+ * [areEquivalent].
+ *
+ * Example:
+ *
+ * ```kotlin
+ * flow {
+ *     emit("A") // t = 0, emitted
+ *     delay(90.milliseconds)
+ *     emit("A") // Throttled, too soon
+ *     delay(90.milliseconds)
+ *     emit("B") // Different value to previous, emitted
+ *     delay(90.milliseconds)
+ *     emit("A") // Different value to previous, emitted
+ *     delay(90.milliseconds)
+ *     emit("A") // Throttled, too soon
+ *     delay(1010.milliseconds)
+ *     emit("A") // Emitted, > 1000.milliseconds since previous
+ * }.throttleFirstBy(timeout = 1000.milliseconds)
+ * ```
+ *
+ * produces the following emissions.
+ *
+ * ```text
+ * A, B, A, A
+ * ```
+ */
+fun <T> Flow<T>.throttleFirstBy(
+    keySelector: (T) -> Any? = { it },
+    areEquivalent: (old: Any?, new: Any?) -> Boolean = { old, new -> old == new },
+    timeout: Duration = DEFAULT_THROTTLE_FIRST_TIMEOUT,
+    timeSource: TimeSource = TimeSource.Monotonic,
+) = flow {
+    var marker: TimeMark? = null
+    var previousKey: Any? = null
+
+    collect { value ->
+        val key = keySelector(value)
+
+        if (marker == null || previousKey == null || !areEquivalent(previousKey, key) || marker!!.elapsedNow() >= timeout) {
+            emit(value)
+            marker = timeSource.markNow()
+            previousKey = key
+        }
+    }
+}
+
 private val DEFAULT_THROTTLE_FIRST_TIMEOUT = 500.milliseconds
 
 /*

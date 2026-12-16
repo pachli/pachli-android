@@ -49,4 +49,29 @@ class FlowExtensionsTest {
                 awaitComplete()
             }
     }
+
+    @Test
+    fun `throttleFirstBy throttles first by selector`() = runTest {
+        flow {
+            emit("A") // t = 0, emitted
+            delay(90.milliseconds)
+            emit("A") // Throttled, too soon
+            delay(90.milliseconds)
+            emit("B") // Different value to previous, emitted
+            delay(90.milliseconds)
+            emit("A") // Different value to previous, emitted
+            delay(90.milliseconds)
+            emit("A") // Throttled, too soon
+            delay(1010.milliseconds)
+            emit("A") // Emitted, > 1000.milliseconds since previous
+        }.throttleFirstBy(timeout = 1000.milliseconds, timeSource = testScheduler.timeSource)
+            .test {
+                advanceUntilIdle()
+                assertThat(awaitItem()).isEqualTo("A")
+                assertThat(awaitItem()).isEqualTo("B")
+                assertThat(awaitItem()).isEqualTo("A")
+                assertThat(awaitItem()).isEqualTo("A")
+                awaitComplete()
+            }
+    }
 }
