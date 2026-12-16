@@ -350,7 +350,9 @@
     <string name="notification_report_format">Nouveau signalement sur %1$s</string>
     <string name="notification_header_report_format">%1$s a signalé %2$s</string>
     <plurals name="notification_summary_report_format">
-        <item quantity="other">%1$s · %2$d posts joints</item>
+        <item quantity="one">%1$s · %2$d message joint</item>
+        <item quantity="many">%1$s · %2$d messages joints</item>
+        <item quantity="other">%1$s · %2$d messages joints</item>
     </plurals>
     <string name="notification_report_name">Signalements</string>
     <string name="set_focus_description">Appuyez ou faites glissez le cercle pour déplacer le point focal, qui sera toujours visible sur les vignettes.</string>
@@ -465,14 +467,14 @@
     <string name="notification_severed_relationships_account_suspension_body">Un·e modérateur·trice a suspendu le compte</string>
     <string name="notification_severed_relationships_unknown_body">Raison inconnue</string>
     <plurals name="notification_severed_relationships_summary_followers_fmt">
-        <item quantity="one">%1$s abonné·e supprimé·e</item>
-        <item quantity="many">%1$s d\'abonné·e·s supprimé·e·s</item>
-        <item quantity="other">%1$s abonné·e·s supprimé·e·s</item>
+        <item quantity="one">%1$s abonné·e supprimé·e.</item>
+        <item quantity="many">%1$s d\'abonné·e·s supprimé·e·s.</item>
+        <item quantity="other">%1$s abonné·e·s supprimé·e·s.</item>
     </plurals>
     <plurals name="notification_severed_relationships_summary_following_fmt">
-        <item quantity="one">%1$s abonnement supprimé</item>
-        <item quantity="many">%1$s d\'abonnements supprimés</item>
-        <item quantity="other">%1$s abonnements supprimés</item>
+        <item quantity="one">%1$s abonnement supprimé.</item>
+        <item quantity="many">%1$s d\'abonnements supprimés.</item>
+        <item quantity="other">%1$s abonnements supprimés.</item>
     </plurals>
     <string name="notification_moderation_warning_title">Un message de vos modérateur·trices</string>
     <string name="notification_moderation_warning_body_none_fmt">Vous avez reçu un avertissement de la modération : %1$s</string>
@@ -545,7 +547,7 @@
     <string name="pref_title_notification_method">Distributeur de notification</string>
     <string name="pref_notification_method_all_pull">Récupérées environ toutes les 15 minutes. Appuyez pour voir en détail.</string>
     <string name="pref_notification_method_all_push">Tous les comptes utilisent UnifiedPush. Appuyez pour voir en détail.</string>
-    <string name="pref_notification_method_mixed">Certains comptes utilisent UnifiedPush, d\'autres récupèrent toutes les 15 minutes. Appuyez pour voir en détail.</string>
+    <string name="pref_notification_method_mixed">Certains comptes utilisent UnifiedPush, d\'autres récupèrent toutes les 15 minutes. Appuyez pour voir en détail</string>
     <string name="pref_title_notification_battery_optimisation">Optimisation de la batterie</string>
     <string name="pref_notification_battery_optimisation_should_ignore">L\'optimisation de la batterie doit être désactivée. Appuyez pour ouvrir.</string>
     <string name="pref_notification_battery_optimisation_is_disabled">L\'optimisation de la batterie est bien désactivée</string>
@@ -698,7 +700,7 @@
     <string name="notification_severed_relationships_user_domain_block_fmt">Vous avez bloqué &lt;b&gt;%1$s&lt;/b&gt;</string>
     <string name="notification_severed_relationships_account_suspension_fmt">L\'administration de %1$s a bloqué &lt;b&gt;%2$s&lt;/b&gt;</string>
     <string name="notification_severed_relationships_unknown_fmt">&lt;b&gt;%1$s&lt;/b&gt; est bloqué·e (raison inconnue)</string>
-    <string name="error_missing_edits">Ce message a été édité, mais votre serveur n\'a pas les modifications, qui ne peuvent pas vous être montrées.\n\nC\'est un <a href="https://github.com/mastodon/mastodon/issues/25398">Problème connu de Mastodon</a>.</string>
+    <string name="error_missing_edits">Ce message a été édité, mais votre serveur n\'a pas les modifications, qui ne peuvent pas vous être montrées.\n\nC\'est un <a href="https://github.com/mastodon/mastodon/issues/25398">Problème connu de Mastodon #25398</a>.</string>
     <string name="filter_description_none">Montrer comme le reste</string>
     <string name="account_filter_placeholder_type_favourite_fmt">Une personne @&lt;b&gt;%1$s&lt;/b&gt; a mis votre message en signet</string>
     <string name="account_filter_placeholder_type_follow_fmt">Une personne @&lt;b&gt;%1$s&lt;/b&gt; vous suit</string>
