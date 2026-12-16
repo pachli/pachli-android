@@ -3,9 +3,9 @@
     <string name="hint_list_name">Nom de la liste</string>
     <string name="list_exclusive_label">Masquer du fil d\'actualité principal</string>
     <string name="title_lists">Listes</string>
-    <string name="error_create_list_fmt">Impossible de créer la liste \"%1$s\": %2$s</string>
-    <string name="error_delete_list_fmt">Impossible de supprimer la liste \"%1$s\": %2$s</string>
-    <string name="error_rename_list_fmt">Impossible de renommer la liste \"%1$s\": %2$s</string>
+    <string name="error_create_list_fmt">Impossible de créer la liste \"%1$s\" : %2$s</string>
+    <string name="error_delete_list_fmt">Impossible de supprimer la liste \"%1$s\" : %2$s</string>
+    <string name="error_rename_list_fmt">Impossible de renommer la liste \"%1$s\" : %2$s</string>
     <string name="action_rename_list">Renommer la liste</string>
     <string name="action_create_list">Créer une liste</string>
     <string name="dialog_delete_list_warning">Voulez-vous vraiment supprimer la liste %1$s \?</string>
