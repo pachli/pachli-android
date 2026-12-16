@@ -20,7 +20,7 @@ package app.pachli.feature.collections
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.pachli.core.common.extensions.stateFlow
-import app.pachli.core.common.extensions.throttleFirst
+import app.pachli.core.common.extensions.throttleFirstBy
 import app.pachli.core.data.repository.AccountManager
 import app.pachli.core.data.repository.CollectionsRepository
 import app.pachli.core.data.repository.Loadable
@@ -253,7 +253,7 @@ internal class CollectionViewModel @Inject constructor(
         }
 
         viewModelScope.launch {
-            uiAction.filterIsInstance<AccountAction>().throttleFirst().collect(::onAccountAction)
+            uiAction.filterIsInstance<AccountAction>().throttleFirstBy({ it::class }).collect(::onAccountAction)
         }
     }
 

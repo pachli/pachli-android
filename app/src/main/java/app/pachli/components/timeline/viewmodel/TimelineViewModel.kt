@@ -24,7 +24,7 @@ import androidx.paging.PagingData
 import app.pachli.R
 import app.pachli.components.timeline.TimelineRepository
 import app.pachli.core.common.PachliError
-import app.pachli.core.common.extensions.throttleFirst
+import app.pachli.core.common.extensions.throttleFirstBy
 import app.pachli.core.data.model.ContentFilterModel
 import app.pachli.core.data.model.IStatusViewData
 import app.pachli.core.data.model.StatusItemViewData
@@ -436,7 +436,7 @@ abstract class TimelineViewModel<T : Any, R : TimelineRepository<T>>(
         // Handle StatusAction.*
         viewModelScope.launch {
             uiAction.filterIsInstance<FallibleStatusAction>()
-                .throttleFirst() // avoid double-taps
+                .throttleFirstBy({ it::class }) // avoid double-taps
                 .collect { action ->
                     val result = when (action) {
                         is FallibleStatusAction.Bookmark -> onBookmark(action)
@@ -523,7 +523,7 @@ abstract class TimelineViewModel<T : Any, R : TimelineRepository<T>>(
 
         viewModelScope.launch {
             uiAction.filterIsInstance<FallibleCollectionAction>()
-                .throttleFirst()
+                .throttleFirstBy({ it::class })
                 .collect { action ->
                     val result = when (action) {
                         is FallibleCollectionAction.Revoke -> onRevokeCollection(action)

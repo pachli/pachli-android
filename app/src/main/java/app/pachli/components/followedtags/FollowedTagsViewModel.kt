@@ -7,7 +7,7 @@ import app.pachli.R
 import app.pachli.components.compose.ComposeAutoCompleteAdapter
 import app.pachli.components.search.SearchType
 import app.pachli.core.common.PachliError
-import app.pachli.core.common.extensions.throttleFirst
+import app.pachli.core.common.extensions.throttleFirstBy
 import app.pachli.core.data.repository.Loadable
 import app.pachli.core.data.repository.hashtags.HashtagsRepository
 import app.pachli.core.model.Hashtag
@@ -21,7 +21,6 @@ import com.github.michaelbull.result.mapBoth
 import com.github.michaelbull.result.mapEither
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -130,7 +129,7 @@ class FollowedTagsViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            uiAction.throttleFirst(500.milliseconds).collect {
+            uiAction.throttleFirstBy({ it::class }).collect {
                 when (it) {
                     is InfallibleUiAction.SetPachliAccountId -> pachliAccountId.emit(it.pachliAccountId)
                     is FallibleUiAction.Reload -> {

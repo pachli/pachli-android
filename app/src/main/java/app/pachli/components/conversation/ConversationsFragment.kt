@@ -44,7 +44,7 @@ import app.pachli.core.activity.extensions.startActivityWithDefaultTransition
 import app.pachli.core.activity.extensions.startActivityWithTransition
 import app.pachli.core.common.extensions.hide
 import app.pachli.core.common.extensions.show
-import app.pachli.core.common.extensions.throttleFirst
+import app.pachli.core.common.extensions.throttleFirstBy
 import app.pachli.core.common.extensions.viewBinding
 import app.pachli.core.common.util.unsafeLazy
 import app.pachli.core.data.model.ConversationViewData
@@ -261,7 +261,7 @@ class ConversationsFragment :
     private fun bind() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                launch { uiAction.throttleFirst().collect(::bindUiAction) }
+                launch { uiAction.throttleFirstBy({ it::class }).collect(::bindUiAction) }
 
                 launch { viewModel.conversationFlow.collectLatest { adapter.submitData(it) } }
 
