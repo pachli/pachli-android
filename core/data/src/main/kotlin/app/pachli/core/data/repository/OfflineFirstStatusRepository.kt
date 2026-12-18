@@ -25,6 +25,7 @@ import app.pachli.core.database.dao.TranslatedStatusDao
 import app.pachli.core.database.model.StatusViewDataAttachmentDisplayAction
 import app.pachli.core.database.model.StatusViewDataContentCollapsed
 import app.pachli.core.database.model.StatusViewDataExpanded
+import app.pachli.core.database.model.StatusViewDataFilterAction
 import app.pachli.core.database.model.StatusViewDataTranslationState
 import app.pachli.core.eventhub.BookmarkEvent
 import app.pachli.core.eventhub.EventHub
@@ -34,6 +35,7 @@ import app.pachli.core.eventhub.PinEvent
 import app.pachli.core.eventhub.PollVoteEvent
 import app.pachli.core.eventhub.ReblogEvent
 import app.pachli.core.model.AttachmentDisplayAction
+import app.pachli.core.model.FilterAction
 import app.pachli.core.model.Poll
 import app.pachli.core.model.Status
 import app.pachli.core.model.TranslationState
@@ -250,6 +252,12 @@ class OfflineFirstStatusRepository @Inject constructor(
     }
 
     override suspend fun clearStatusWarning(pachliAccountId: Long, statusId: String) {
-        statusDao.clearWarning(pachliAccountId, statusId)
+        statusDao.setFilterAction(
+            StatusViewDataFilterAction(
+                pachliAccountId = pachliAccountId,
+                statusId = statusId,
+                filterAction = FilterAction.NONE,
+            ),
+        )
     }
 }

@@ -407,6 +407,7 @@ class PachliAccountEntityForeignKeyTest {
             expanded = false,
             contentCollapsed = false,
             translationState = TranslationState.SHOW_ORIGINAL,
+            filterAction = null,
             attachmentDisplayAction = null,
         )
         statusDao.upsertStatusViewData(statusViewData)

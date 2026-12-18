@@ -60,11 +60,13 @@ import app.pachli.core.network.replaceCrashingCharacters
  * For example, if this is status `B`, and `B` is a reblog of status `A`, then `A` is the
  * "actionable" status.
  *
- * If this is a top-level status (e.g., it's not a reblog, etc) then `status`
- * and `actionable` are the same.
+ * If this is a top-level status (e.g., it's not a reblog, etc) then [status]
+ * and [actionable] are the same.
  * @property actionableId The ID of the [actionable] status.
  * @property rebloggingStatus
- * @property filterAction The [FilterAction] to apply, based on the [actionable] content.
+ * @property filterAction If non-null, the [FilterAction] to apply, based on the user's choice,
+ * preferences, and [actionable] content. If null use whatever the user's current filters
+ * and preferences determine.
  * @property translationState The current [TranslationState]
  * @property attachmentDisplayAction The [AttachmentDisplayAction] to use for the [actionable]
  * attachments.

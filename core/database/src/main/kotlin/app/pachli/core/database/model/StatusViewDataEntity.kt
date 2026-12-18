@@ -24,6 +24,7 @@ import androidx.room3.ForeignKey
 import androidx.room3.Index
 import app.pachli.core.database.Converters
 import app.pachli.core.model.AttachmentDisplayAction
+import app.pachli.core.model.FilterAction
 import app.pachli.core.model.TranslationState
 
 /**
@@ -57,6 +58,8 @@ data class StatusViewDataEntity(
     /** Show the translated version of the status (if it exists) */
     @ColumnInfo(defaultValue = "SHOW_ORIGINAL")
     val translationState: TranslationState,
+    @ColumnInfo(defaultValue = "NULL")
+    val filterAction: FilterAction?,
     val attachmentDisplayAction: AttachmentDisplayAction?,
 )
 
@@ -94,6 +97,18 @@ data class StatusViewDataTranslationState(
     val pachliAccountId: Long,
     val statusId: String,
     val translationState: TranslationState,
+)
+
+/**
+ * Partial class for setting [StatusViewDataEntity.filterAction] to
+ * [filterAction].
+ *
+ * @see [app.pachli.core.database.dao.StatusDao.setFilterAction]
+ */
+data class StatusViewDataFilterAction(
+    val pachliAccountId: Long,
+    val statusId: String,
+    val filterAction: FilterAction?,
 )
 
 /**

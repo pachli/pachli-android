@@ -93,7 +93,10 @@ open class NetworkTimelineViewModel @AssistedInject constructor(
                         filterAction = filterAction,
                         // Not using shouldFilterStatus here as that also checks to see if things like
                         // "Hide boosts" or "Hide replies" are enabled.
-                        quoteFilterAction = timelineStatusWithQuote.quotedStatus?.let { contentFilterModel?.filterActionFor(it.status) },
+                        quoteFilterAction = timelineStatusWithQuote.quotedStatus?.let {
+                            it.viewData?.filterAction
+                                ?: contentFilterModel?.filterActionFor(it.status)
+                        },
                         showSensitiveMedia = pachliAccount.config.alwaysShowSensitiveMedia,
                         filterContext = filterContext,
                     )

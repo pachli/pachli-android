@@ -258,6 +258,7 @@ ORDER BY LENGTH(s.statusId) DESC, s.statusId DESC
     s.svd_expanded AS 's_svd_expanded',
     s.svd_contentCollapsed AS 's_svd_contentCollapsed',
     s.svd_translationState AS 's_svd_translationState',
+    s.svd_filterAction AS 's_svd_filterAction',
     s.svd_attachmentDisplayAction AS 's_svd_attachmentDisplayAction',
 
     -- Translation
@@ -360,6 +361,7 @@ ORDER BY LENGTH(s.statusId) DESC, s.statusId DESC
     q.svd_expanded AS 'q_svd_expanded',
     q.svd_contentCollapsed AS 'q_svd_contentCollapsed',
     q.svd_translationState AS 'q_svd_translationState',
+    q.svd_filterAction AS 'q_svd_filterAction',
     q.svd_attachmentDisplayAction AS 'q_svd_attachmentDisplayAction',
 
     -- Translation
@@ -521,6 +523,7 @@ SELECT
     s.svd_expanded AS 's_svd_expanded',
     s.svd_contentCollapsed AS 's_svd_contentCollapsed',
     s.svd_translationState AS 's_svd_translationState',
+    s.svd_filterAction AS 's_svd_filterAction',
     s.svd_attachmentDisplayAction AS 's_svd_attachmentDisplayAction',
 
     -- Translation
@@ -623,6 +626,7 @@ SELECT
     q.svd_expanded AS 'q_svd_expanded',
     q.svd_contentCollapsed AS 'q_svd_contentCollapsed',
     q.svd_translationState AS 'q_svd_translationState',
+    q.svd_filterAction AS 'q_svd_filterAction',
     q.svd_attachmentDisplayAction AS 'q_svd_attachmentDisplayAction',
 
     -- Translation
@@ -741,6 +745,7 @@ SELECT
     s.svd_expanded AS 's_svd_expanded',
     s.svd_contentCollapsed AS 's_svd_contentCollapsed',
     s.svd_translationState AS 's_svd_translationState',
+    s.svd_filterAction AS 's_svd_filterAction',
     s.svd_attachmentDisplayAction AS 's_svd_attachmentDisplayAction',
 
     -- Translation
@@ -843,6 +848,7 @@ SELECT
     q.svd_expanded AS 'q_svd_expanded',
     q.svd_contentCollapsed AS 'q_svd_contentCollapsed',
     q.svd_translationState AS 'q_svd_translationState',
+    q.svd_filterAction AS 'q_svd_filterAction',
     q.svd_attachmentDisplayAction AS 'q_svd_attachmentDisplayAction',
 
     -- Translation
@@ -1257,6 +1263,7 @@ WHERE pachliAccountId = :pachliAccountId
     s.svd_expanded AS 's_svd_expanded',
     s.svd_contentCollapsed AS 's_svd_contentCollapsed',
     s.svd_translationState AS 's_svd_translationState',
+    s.svd_filterAction AS 's_svd_filterAction',
     s.svd_attachmentDisplayAction AS 's_svd_attachmentDisplayAction',
 
     -- Translation
@@ -1359,6 +1366,7 @@ WHERE pachliAccountId = :pachliAccountId
     q.svd_expanded AS 'q_svd_expanded',
     q.svd_contentCollapsed AS 'q_svd_contentCollapsed',
     q.svd_translationState AS 'q_svd_translationState',
+    q.svd_filterAction AS 'q_svd_filterAction',
     q.svd_attachmentDisplayAction AS 'q_svd_attachmentDisplayAction',
 
     -- Translation
