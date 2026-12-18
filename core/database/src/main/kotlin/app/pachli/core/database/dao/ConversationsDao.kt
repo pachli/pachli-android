@@ -143,6 +143,7 @@ SELECT
     s.svd_expanded AS 's_s_svd_expanded',
     s.svd_contentCollapsed AS 's_s_svd_contentCollapsed',
     s.svd_translationState AS 's_s_svd_translationState',
+    s.svd_filterAction AS 's_s_svd_filterAction',
     s.svd_attachmentDisplayAction AS 's_s_svd_attachmentDisplayAction',
 
     -- Translation
@@ -245,6 +246,7 @@ SELECT
     q.svd_expanded AS 's_q_svd_expanded',
     q.svd_contentCollapsed AS 's_q_svd_contentCollapsed',
     q.svd_translationState AS 's_q_svd_translationState',
+    q.svd_filterAction AS 's_q_svd_filterAction',
     q.svd_attachmentDisplayAction AS 's_q_svd_attachmentDisplayAction',
 
     -- Translation
@@ -400,6 +402,7 @@ SELECT
     s.svd_expanded AS 's_s_svd_expanded',
     s.svd_contentCollapsed AS 's_s_svd_contentCollapsed',
     s.svd_translationState AS 's_s_svd_translationState',
+    s.svd_filterAction AS 's_s_svd_filterAction',
     s.svd_attachmentDisplayAction AS 's_s_svd_attachmentDisplayAction',
 
     -- Translation
@@ -502,6 +505,7 @@ SELECT
     q.svd_expanded AS 's_q_svd_expanded',
     q.svd_contentCollapsed AS 's_q_svd_contentCollapsed',
     q.svd_translationState AS 's_q_svd_translationState',
+    q.svd_filterAction AS 's_q_svd_filterAction',
     q.svd_attachmentDisplayAction AS 's_q_svd_attachmentDisplayAction',
 
     -- Translation

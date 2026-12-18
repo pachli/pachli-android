@@ -695,10 +695,16 @@ class NotificationsViewModel @AssistedInject constructor(
                 pagingData
                     .map { notification ->
                         val filterAction =
-                            notification.status?.timelineStatus?.let { contentFilterModel?.filterActionFor(it.status) }
+                            notification.status?.timelineStatus?.let {
+                                it.viewData?.filterAction
+                                    ?: contentFilterModel?.filterActionFor(it.status)
+                            }
                                 ?: FilterAction.NONE
                         val quoteFilterAction =
-                            notification.status?.quotedStatus?.let { contentFilterModel?.filterActionFor(it.status) }
+                            notification.status?.quotedStatus?.let {
+                                it.viewData?.filterAction
+                                    ?: contentFilterModel?.filterActionFor(it.status)
+                            }
                         val isAboutSelf = notification.account.accountId == pachliAccount.config.accountId
                         val accountFilterDecision =
                             notification.viewData?.accountFilterDecision

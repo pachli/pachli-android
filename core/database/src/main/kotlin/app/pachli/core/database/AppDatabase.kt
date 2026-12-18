@@ -110,7 +110,7 @@ import timber.log.Timber
         TimelineStatusWithAccount::class,
         ReferencedStatusId::class,
     ],
-    version = 53,
+    version = 54,
     autoMigrations = [
         AutoMigration(from = 1, to = 2, spec = AppDatabase.MIGRATE_1_2::class),
         AutoMigration(from = 2, to = 3),
@@ -192,6 +192,8 @@ import timber.log.Timber
         AutoMigration(from = 51, to = 52),
         // Rename contentFilterAction to filterAction
         AutoMigration(from = 52, to = 53, spec = AppDatabase.MIGRATE_52_53::class),
+        // Saving filterAction to StatusViewDataEntity
+        AutoMigration(from = 53, to = 54),
     ],
 )
 abstract class AppDatabase : RoomDatabase() {

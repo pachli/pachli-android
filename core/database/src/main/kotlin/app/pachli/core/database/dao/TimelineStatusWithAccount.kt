@@ -111,6 +111,7 @@ SELECT
     svd.expanded AS 'svd_expanded',
     svd.contentCollapsed AS 'svd_contentCollapsed',
     svd.translationState AS 'svd_translationState',
+    svd.filterAction AS 'svd_filterAction',
     svd.attachmentDisplayAction AS 'svd_attachmentDisplayAction',
     tr.statusId AS 't_statusId',
     tr.pachliAccountId AS 't_pachliAccountId',

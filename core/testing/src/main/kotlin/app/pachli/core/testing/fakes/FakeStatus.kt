@@ -223,6 +223,7 @@ fun fakeStatusEntityWithAccount(
                 expanded = expanded,
                 contentCollapsed = true,
                 translationState = TranslationState.SHOW_ORIGINAL,
+                filterAction = null,
                 attachmentDisplayAction = AttachmentDisplayAction.Show(),
             ),
         ),

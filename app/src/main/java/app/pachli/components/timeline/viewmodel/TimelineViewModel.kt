@@ -655,11 +655,15 @@ abstract class TimelineViewModel<T : Any, R : TimelineRepository<T>>(
     protected abstract suspend fun invalidate(pachliAccountId: Long)
 
     /**
-     * @return The correct [FilterAction] for [timelineStatus] given the user's
-     * preferences and any filters attached to the status.
+     * @return The correct [FilterAction] for [timelineStatus] given any
+     * existing filter action, user's preferences and any filters attached to
+     * the status.
      */
     protected fun shouldFilterStatus(timelineStatus: TimelineStatusWithAccount): FilterAction {
-        // Local user preferences first
+        // Prefer any saved filterAction.
+        timelineStatus.viewData?.filterAction?.let { return it }
+
+        // Then check local user preferences first.
 
         // Remove self-boosts.
         if (timelineStatus.account.accountId == timelineStatus.reblogAccount?.accountId && filterRemoveSelfReblogs) {
@@ -674,7 +678,7 @@ abstract class TimelineViewModel<T : Any, R : TimelineRepository<T>>(
         // Remove boosts
         if (status.isReblog && filterRemoveReblogs) return FilterAction.HIDE
 
-        // Apply content filters.
+        // Then apply content filters.
         return contentFilterModel?.filterActionFor(status) ?: FilterAction.NONE
     }
 

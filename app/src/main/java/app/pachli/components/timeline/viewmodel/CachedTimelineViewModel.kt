@@ -83,7 +83,10 @@ class CachedTimelineViewModel @AssistedInject constructor(
                         timelineStatusWithQuote,
                         isExpanded = pachliAccount.config.alwaysOpenSpoiler,
                         filterAction = filterAction,
-                        quoteFilterAction = timelineStatusWithQuote.quotedStatus?.let { contentFilterModel?.filterActionFor(it.status) },
+                        quoteFilterAction = timelineStatusWithQuote.quotedStatus?.let {
+                            it.viewData?.filterAction
+                                ?: contentFilterModel?.filterActionFor(it.status)
+                        },
                         showSensitiveMedia = pachliAccount.config.alwaysShowSensitiveMedia,
                         filterContext = filterContext,
                     )
