@@ -1,5 +1,7 @@
 # "Pachli" and "Pachli Current" Privacy Policy
 
+[Also available online](https://pachli.app/privacy).
+
 ## Data access
 
 "Pachli" and "Pachli Current" (collectively "the application") process data from your Mastodon server ("server") locally on your device.

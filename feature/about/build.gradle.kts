@@ -87,9 +87,8 @@ dependencies {
     // For FixedSizeDrawable
     implementation(libs.glide.core)
 
-    // Markdown support for the privacy policy
-    implementation(libs.markwon)
-    implementation(libs.markwon.tables)
+    implementation(libs.bundles.multiplatform.markdown.renderer)
+        ?.because("Markdown support to display the privacy policy")
 
     implementation(libs.bundles.room3)
         ?.because("DatabaseFragmentViewModel needs RoomDatabase type.")

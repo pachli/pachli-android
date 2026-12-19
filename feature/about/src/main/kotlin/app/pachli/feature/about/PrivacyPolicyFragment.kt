@@ -19,42 +19,73 @@ package app.pachli.feature.about
 
 import android.os.Bundle
 import android.view.View
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.pachli.core.activity.OpenUrlUseCase
 import app.pachli.core.common.extensions.viewBinding
-import app.pachli.core.ui.extensions.InsetType
-import app.pachli.core.ui.extensions.applyWindowInsets
+import app.pachli.core.ui.components.PachliTheme
 import app.pachli.feature.about.databinding.FragmentPrivacyPolicyBinding
+import com.mikepenz.markdown.compose.LocalMarkdownTypography
+import com.mikepenz.markdown.m3.markdownTypography
 import dagger.hilt.android.AndroidEntryPoint
-import io.noties.markwon.Markwon
-import io.noties.markwon.ext.tables.TablePlugin
-import java.io.IOException
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class PrivacyPolicyFragment : Fragment(R.layout.fragment_privacy_policy) {
+    @Inject
+    lateinit var openUrl: OpenUrlUseCase
+
+    private val viewModel: PrivacyPolicyViewModel by viewModels()
+
     private val binding by viewBinding(FragmentPrivacyPolicyBinding::bind)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.policy.applyWindowInsets(bottom = InsetType.MARGIN)
 
-        val context = requireContext()
+        binding.composeView.apply {
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
 
-        val markwon = Markwon.builder(context)
-            .usePlugin(TablePlugin.create(context))
-            .build()
+            setContent {
+                val markdownState = viewModel.policyMarkdownState.collectAsStateWithLifecycle()
 
-        try {
-            context.assets.open("PRIVACY.md").use {
-                val buffer = ByteArray(it.available())
-                it.read(buffer)
-                markwon.setMarkdown(binding.policy, String(buffer))
+                PachliTheme {
+                    // TODO: When the Markdown library is a dependency
+                    // in core.ui this can be moved into PachliTheme.
+                    val markdownTypography = markdownTypography(
+                        h1 = MaterialTheme.typography.titleLarge,
+                        h2 = MaterialTheme.typography.titleMedium,
+                        h3 = MaterialTheme.typography.titleSmall,
+                        text = MaterialTheme.typography.bodyMedium,
+                        paragraph = MaterialTheme.typography.bodyMedium,
+                        ordered = MaterialTheme.typography.bodyMedium,
+                        bullet = MaterialTheme.typography.bodyMedium,
+                        list = MaterialTheme.typography.bodyMedium,
+                        textLink = TextLinkStyles(
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.primary,
+                            ).toSpanStyle(),
+                        ),
+                    )
+
+                    CompositionLocalProvider(
+                        LocalUriHandler provides openUrl,
+                        LocalMarkdownTypography provides markdownTypography,
+                    ) {
+                        PrivacyPolicyScreen(
+                            markdownState = { markdownState.value },
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                }
             }
-        } catch (e: IOException) {
-            // Should never happen, but belt-and-braces just in case.
-            markwon.setMarkdown(
-                binding.policy,
-                "[Pachli Privacy Policy](https://pachli.app/privacy/)",
-            )
         }
     }
 
