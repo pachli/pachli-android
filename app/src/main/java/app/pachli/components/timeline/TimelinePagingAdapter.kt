@@ -96,7 +96,7 @@ class TimelinePagingAdapter(
             return VIEW_TYPE_PLACEHOLDER
         }
 
-        return if (viewData.contentFilterAction == FilterAction.WARN) {
+        return if (viewData.filterAction == FilterAction.WARN) {
             VIEW_TYPE_STATUS_FILTERED
         } else {
             VIEW_TYPE_STATUS

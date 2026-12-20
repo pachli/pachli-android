@@ -27,6 +27,9 @@ import com.squareup.moshi.JsonClass
 import java.util.Date
 
 /**
+ * @property filtered The filters that applied to this status. Does not imply
+ * the status is actually filtered, as the user may have overridden that via
+ * [app.pachli.core.data.model.StatusViewData.filterAction].
  * @property taggedCollections Possibly empty list of [Collection] linked
  * to in this status.
  */

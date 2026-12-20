@@ -269,9 +269,10 @@ class StatusRepositoryTest {
         // When: Clearing the filtered property
         statusRepository.clearStatusWarning(1L, statusId)
 
-        // Then: The filtered property should be an empty list.
-        statusDao.getStatus(1L, statusId)!!.also {
-            assertThat(it.filtered).isEmpty()
+        // Then: Viewdata should exist for the status, and the `filterAction`
+        // property should be FilterAction.NONE.
+        statusRepository.getStatusViewData(1L, statusId)!!.also {
+            assertThat(it.filterAction).isEqualTo(FilterAction.NONE)
         }
     }
 }

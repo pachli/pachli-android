@@ -175,9 +175,13 @@ class ViewThreadViewModel @Inject constructor(
                     isExpanded = account.config.alwaysOpenSpoiler,
                     showSensitiveMedia = account.config.alwaysShowSensitiveMedia,
                     isDetailed = true,
-                    contentFilterAction = contentFilterModel?.filterActionFor(status.actionableStatus)
+                    filterAction = timelineStatus.timelineStatus.viewData?.filterAction
+                        ?: contentFilterModel?.filterActionFor(status.actionableStatus)
                         ?: FilterAction.NONE,
-                    quoteContentFilterAction = timelineStatus.quotedStatus?.status?.let { contentFilterModel?.filterActionFor(it) },
+                    quoteFilterAction = timelineStatus.quotedStatus?.let {
+                        it.viewData?.filterAction
+                            ?: contentFilterModel?.filterActionFor(it.status)
+                    },
                     translationState = TranslationState.SHOW_ORIGINAL,
                     filterContext = FilterContext.CONVERSATIONS,
                 )
@@ -272,9 +276,7 @@ class ViewThreadViewModel @Inject constructor(
                 }
 
                 val ancestors = api.resolveShallowQuotes(statusContext.ancestors).asModel()
-                    .map { Pair(it, shouldFilterStatus(it)) }
-                    .filter { it.second != FilterAction.HIDE }
-                    .map { (status, contentFilterAction) ->
+                    .map { status ->
                         status.asStatusViewDataQ(
                             account,
                             account.config.alwaysOpenSpoiler,
@@ -282,13 +284,11 @@ class ViewThreadViewModel @Inject constructor(
                             cachedViewData,
                             cachedTranslations,
                             collectionCardViewDataCache,
-                            contentFilterAction,
                         )
                     }
+                    .filter { it.statusViewData.filterAction != FilterAction.HIDE }
                 val descendants = api.resolveShallowQuotes(statusContext.descendants).asModel()
-                    .map { Pair(it, shouldFilterStatus(it)) }
-                    .filter { it.second != FilterAction.HIDE }
-                    .map { (status, contentFilterAction) ->
+                    .map { status ->
                         status.asStatusViewDataQ(
                             account,
                             account.config.alwaysOpenSpoiler,
@@ -296,9 +296,9 @@ class ViewThreadViewModel @Inject constructor(
                             cachedViewData,
                             cachedTranslations,
                             collectionCardViewDataCache,
-                            contentFilterAction,
                         )
                     }
+                    .filter { it.statusViewData.filterAction != FilterAction.HIDE }
                 val statuses = ancestors + detailedStatus + descendants
 
                 uiResult.value = Ok(
@@ -517,9 +517,6 @@ class ViewThreadViewModel @Inject constructor(
      * @param translationCache Map from status ID to [TranslatedStatusEntity], used to
      * pre-populate the translation for the status and quote.
      * @param collectionCardViewDataCache Map from collection ID to [CollectionCardViewData].
-     * @param contentFilterAction Default content filter action for the primary
-     * status. If nulll [contentFilterModel] is queried to determine the correct
-     * action.
      * @param isDetailed True if this status should be shown in detailed view.
      */
     private fun Status.asStatusViewDataQ(
@@ -529,7 +526,6 @@ class ViewThreadViewModel @Inject constructor(
         viewDataCache: Map<String, StatusViewDataEntity?> = emptyMap(),
         translationCache: Map<String, TranslatedStatusEntity?> = emptyMap(),
         collectionCardViewDataCache: Map<String, CollectionCardViewData> = emptyMap(),
-        contentFilterAction: FilterAction? = null,
         isDetailed: Boolean = false,
     ): StatusItemViewData {
         val quote = (this.actionableStatus.quote as? Status.Quote.FullQuote)?.status
@@ -563,9 +559,10 @@ class ViewThreadViewModel @Inject constructor(
             isExpanded = alwaysOpenSpoiler,
             showSensitiveMedia = alwaysShowSensitiveMedia,
             isDetailed = isDetailed,
-            contentFilterAction = contentFilterAction ?: contentFilterModel?.filterActionFor(actionableStatus)
+            filterAction = viewDataCache[actionableId]?.filterAction
+                ?: contentFilterModel?.filterActionFor(actionableStatus)
                 ?: FilterAction.NONE,
-            quoteContentFilterAction = quote?.let { contentFilterModel?.filterActionFor(it) },
+            quoteFilterAction = quote?.let { contentFilterModel?.filterActionFor(it) },
             translationState = TranslationState.SHOW_ORIGINAL,
             filterContext = FilterContext.CONVERSATIONS,
         )
@@ -697,8 +694,9 @@ class ViewThreadViewModel @Inject constructor(
             if (status.isDetailed) {
                 true
             } else {
-                status.contentFilterAction = contentFilterModel?.filterActionFor(status.status) ?: FilterAction.NONE
-                status.contentFilterAction != FilterAction.HIDE
+                status.filterAction = contentFilterModel?.filterActionFor(status.status)
+                    ?: FilterAction.NONE
+                status.filterAction != FilterAction.HIDE
             }
         }
     }
@@ -780,7 +778,10 @@ class ViewThreadViewModel @Inject constructor(
 
     fun clearWarning(viewData: IStatusViewData) {
         updateStatusViewData(viewData.statusId) {
-            it.copy(contentFilterAction = FilterAction.NONE)
+            it.copy(filterAction = FilterAction.NONE)
+        }
+        viewModelScope.launch {
+            repository.clearStatusWarning(viewData.pachliAccountId, viewData.actionableId)
         }
     }
 

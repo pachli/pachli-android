@@ -29,6 +29,7 @@ import app.pachli.core.database.model.StatusViewDataAttachmentDisplayAction
 import app.pachli.core.database.model.StatusViewDataContentCollapsed
 import app.pachli.core.database.model.StatusViewDataEntity
 import app.pachli.core.database.model.StatusViewDataExpanded
+import app.pachli.core.database.model.StatusViewDataFilterAction
 import app.pachli.core.database.model.StatusViewDataTranslationState
 import app.pachli.core.model.Poll
 
@@ -134,16 +135,6 @@ WHERE pachliAccountId = :pachliAccountId AND (statusId = :statusId OR reblogstat
     )
     abstract suspend fun setPinned(pachliAccountId: Long, statusId: String, pinned: Boolean)
 
-    @Query(
-        """
-UPDATE StatusEntity
-SET
-    filtered = "[]"
-WHERE pachliAccountId = :pachliAccountId AND (statusId = :statusId OR reblogstatusId = :statusId)
-""",
-    )
-    abstract suspend fun clearWarning(pachliAccountId: Long, statusId: String): Int
-
     // StatusViewData methods
 
     @Upsert
@@ -208,6 +199,9 @@ WHERE
      */
     @Upsert(entity = StatusViewDataEntity::class)
     abstract suspend fun setTranslationState(partial: StatusViewDataTranslationState)
+
+    @Upsert(entity = StatusViewDataEntity::class)
+    abstract suspend fun setFilterAction(partial: StatusViewDataFilterAction)
 
     /**
      * Upserts [partial], setting the [attachmentDisplayAction][StatusViewDataEntity.attachmentDisplayAction]

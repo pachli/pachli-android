@@ -210,7 +210,7 @@ class NotificationsPagingAdapter(
             return NotificationViewKind.UNKNOWN.ordinal
         }
 
-        if (item is NotificationViewData.WithStatus && item.statusItemViewData.contentFilterAction == FilterAction.WARN) {
+        if (item is NotificationViewData.WithStatus && item.statusItemViewData.filterAction == FilterAction.WARN) {
             return NotificationViewKind.STATUS_FILTERED.ordinal
         }
 

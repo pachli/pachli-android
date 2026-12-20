@@ -39,6 +39,7 @@ import app.pachli.core.database.model.NotificationEntity
 import app.pachli.core.database.model.RemoteKeyEntity
 import app.pachli.core.database.model.RemoteKeyEntity.RemoteKeyKind
 import app.pachli.core.database.model.StatusEntity
+import app.pachli.core.database.model.StatusViewDataFilterAction
 import app.pachli.core.database.model.TimelineAccountEntity
 import app.pachli.core.database.model.asEntity
 import app.pachli.core.model.AccountFilterDecision
@@ -169,7 +170,13 @@ class NotificationsRepository @Inject constructor(
      * @param statusId Notification's server ID.
      */
     fun clearContentFilter(pachliAccountId: Long, statusId: String) = externalScope.launch {
-        statusDao.clearWarning(pachliAccountId, statusId)
+        statusDao.setFilterAction(
+            StatusViewDataFilterAction(
+                pachliAccountId = pachliAccountId,
+                statusId = statusId,
+                filterAction = FilterAction.NONE,
+            ),
+        )
     }
 
     /**

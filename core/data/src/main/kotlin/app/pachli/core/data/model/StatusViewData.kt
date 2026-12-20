@@ -60,11 +60,13 @@ import app.pachli.core.network.replaceCrashingCharacters
  * For example, if this is status `B`, and `B` is a reblog of status `A`, then `A` is the
  * "actionable" status.
  *
- * If this is a top-level status (e.g., it's not a reblog, etc) then `status`
- * and `actionable` are the same.
+ * If this is a top-level status (e.g., it's not a reblog, etc) then [status]
+ * and [actionable] are the same.
  * @property actionableId The ID of the [actionable] status.
  * @property rebloggingStatus
- * @property contentFilterAction The [FilterAction] to apply, based on the [actionable] content.
+ * @property filterAction If non-null, the [FilterAction] to apply, based on the user's choice,
+ * preferences, and [actionable] content. If null use whatever the user's current filters
+ * and preferences determine.
  * @property translationState The current [TranslationState]
  * @property attachmentDisplayAction The [AttachmentDisplayAction] to use for the [actionable]
  * attachments.
@@ -111,7 +113,7 @@ sealed interface IStatusViewData : IStatus {
     val rebloggingStatus: Status?
         get() = if (status.reblog != null) status else null
 
-    var contentFilterAction: FilterAction
+    var filterAction: FilterAction
     val translationState: TranslationState
     val attachmentDisplayAction: AttachmentDisplayAction
     val replyToAccount: TimelineAccount?
@@ -156,8 +158,8 @@ data class StatusItemViewData(
             timelineStatusWithQuote: TimelineStatusWithQuote,
             isExpanded: Boolean,
             isDetailed: Boolean = false,
-            contentFilterAction: FilterAction,
-            quoteContentFilterAction: FilterAction?,
+            filterAction: FilterAction,
+            quoteFilterAction: FilterAction?,
             translationState: TranslationState = TranslationState.SHOW_ORIGINAL,
             showSensitiveMedia: Boolean,
             filterContext: FilterContext?,
@@ -170,7 +172,7 @@ data class StatusItemViewData(
                     isExpanded = timelineStatusWithQuote.timelineStatus.viewData?.expanded ?: isExpanded,
                     isCollapsed = timelineStatusWithQuote.timelineStatus.viewData?.contentCollapsed ?: true,
                     isDetailed = isDetailed,
-                    contentFilterAction = contentFilterAction,
+                    filterAction = filterAction,
                     attachmentDisplayAction = timelineStatusWithQuote.timelineStatus.getAttachmentDisplayAction(
                         filterContext,
                         showSensitiveMedia,
@@ -185,7 +187,7 @@ data class StatusItemViewData(
                         status.toStatus(),
                         isExpanded = status.viewData?.expanded ?: isExpanded,
                         isCollapsed = status.viewData?.contentCollapsed ?: true,
-                        contentFilterAction = quoteContentFilterAction ?: FilterAction.NONE,
+                        filterAction = quoteFilterAction ?: FilterAction.NONE,
                         attachmentDisplayAction = status.getAttachmentDisplayAction(
                             filterContext,
                             showSensitiveMedia,
@@ -210,7 +212,7 @@ data class StatusViewData(
     override var translation: TranslatedStatus? = null,
     override val isExpanded: Boolean,
     override val isCollapsed: Boolean,
-    override var contentFilterAction: FilterAction = FilterAction.NONE,
+    override var filterAction: FilterAction = FilterAction.NONE,
     override val translationState: TranslationState,
     override val attachmentDisplayAction: AttachmentDisplayAction,
     override val replyToAccount: TimelineAccount?,
@@ -289,7 +291,7 @@ data class StatusViewData(
             isExpanded: Boolean,
             isCollapsed: Boolean,
             isDetailed: Boolean = false,
-            contentFilterAction: FilterAction = FilterAction.NONE,
+            filterAction: FilterAction = FilterAction.NONE,
             attachmentDisplayAction: AttachmentDisplayAction = AttachmentDisplayAction.Show(),
             translationState: TranslationState = TranslationState.SHOW_ORIGINAL,
             translation: TranslatedStatus? = null,
@@ -319,7 +321,7 @@ data class StatusViewData(
                 translation = translation,
                 isExpanded = isExpanded,
                 isCollapsed = isCollapsed,
-                contentFilterAction = contentFilterAction,
+                filterAction = filterAction,
                 translationState = translationState,
                 attachmentDisplayAction = attachmentDisplayAction,
                 replyToAccount = replyToAccount,
