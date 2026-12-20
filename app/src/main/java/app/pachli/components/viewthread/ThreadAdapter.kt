@@ -81,10 +81,10 @@ class ThreadAdapter(
 
     override fun getItemViewType(position: Int): Int {
         val viewData = getItem(position)
-        // Check contentFilterAction first to ensure that detailed statuses are also
+        // Check filterAction first to ensure that detailed statuses are also
         // filtered. This allows the user to view the thread and get more context to
         // decide whether or not to view the detailed status.
-        return if (viewData.contentFilterAction == FilterAction.WARN) {
+        return if (viewData.filterAction == FilterAction.WARN) {
             VIEW_TYPE_STATUS_FILTERED
         } else if (viewData.isDetailed) {
             VIEW_TYPE_STATUS_DETAILED

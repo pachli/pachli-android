@@ -261,13 +261,13 @@ class SearchViewModel @Inject constructor(
             }
             .map { it to contentFilterModel.filterActionFor(it.timelineStatus.status) }
             .filter { it.second != FilterAction.HIDE }
-            .map { (status, contentFilterAction) ->
+            .map { (status, filterAction) ->
                 StatusItemViewData.from(
                     pachliAccount = pachliAccount,
                     status,
                     isExpanded = pachliAccount.config.alwaysOpenSpoiler,
-                    contentFilterAction = contentFilterAction,
-                    quoteContentFilterAction = status.quotedStatus?.let { contentFilterModel.filterActionFor(it.status) },
+                    filterAction = filterAction,
+                    quoteFilterAction = status.quotedStatus?.let { contentFilterModel.filterActionFor(it.status) },
                     filterContext = null,
                     showSensitiveMedia = pachliAccount.config.alwaysShowSensitiveMedia,
                 )

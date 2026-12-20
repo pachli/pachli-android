@@ -694,10 +694,10 @@ class NotificationsViewModel @AssistedInject constructor(
             .map { pagingData ->
                 pagingData
                     .map { notification ->
-                        val contentFilterAction =
+                        val filterAction =
                             notification.status?.timelineStatus?.let { contentFilterModel?.filterActionFor(it.status) }
                                 ?: FilterAction.NONE
-                        val quoteContentFilterAction =
+                        val quoteFilterAction =
                             notification.status?.quotedStatus?.let { contentFilterModel?.filterActionFor(it.status) }
                         val isAboutSelf = notification.account.accountId == pachliAccount.config.accountId
                         val accountFilterDecision =
@@ -711,8 +711,8 @@ class NotificationsViewModel @AssistedInject constructor(
                             notification,
                             showSensitiveMedia = statusDisplayOptions.value.showSensitiveMedia,
                             isExpanded = statusDisplayOptions.value.openSpoiler,
-                            contentFilterAction = contentFilterAction,
-                            quoteContentFilterAction = quoteContentFilterAction,
+                            filterAction = filterAction,
+                            quoteFilterAction = quoteFilterAction,
                             accountFilterDecision = accountFilterDecision,
                             isAboutSelf = isAboutSelf,
                         ) ?: run {
@@ -727,7 +727,7 @@ class NotificationsViewModel @AssistedInject constructor(
                             )
                         }
                     }
-                    .filter { it !is NotificationViewData.WithStatus || it.statusItemViewData.contentFilterAction != FilterAction.HIDE }
+                    .filter { it !is NotificationViewData.WithStatus || it.statusItemViewData.filterAction != FilterAction.HIDE }
                     .filter { it.accountFilterDecision !is AccountFilterDecision.Hide }
             }
     }

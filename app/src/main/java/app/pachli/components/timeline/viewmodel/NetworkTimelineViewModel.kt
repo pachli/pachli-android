@@ -85,15 +85,15 @@ open class NetworkTimelineViewModel @AssistedInject constructor(
             pagingData
                 .map { Pair(it, shouldFilterStatus(it.timelineStatus)) }
                 .filter { it.second != FilterAction.HIDE }
-                .map { (timelineStatusWithQuote, contentFilterAction) ->
+                .map { (timelineStatusWithQuote, filterAction) ->
                     StatusItemViewData.from(
                         pachliAccount,
                         timelineStatusWithQuote,
                         isExpanded = statusDisplayOptions.value.openSpoiler,
-                        contentFilterAction = contentFilterAction,
+                        filterAction = filterAction,
                         // Not using shouldFilterStatus here as that also checks to see if things like
                         // "Hide boosts" or "Hide replies" are enabled.
-                        quoteContentFilterAction = timelineStatusWithQuote.quotedStatus?.let { contentFilterModel?.filterActionFor(it.status) },
+                        quoteFilterAction = timelineStatusWithQuote.quotedStatus?.let { contentFilterModel?.filterActionFor(it.status) },
                         showSensitiveMedia = pachliAccount.config.alwaysShowSensitiveMedia,
                         filterContext = filterContext,
                     )

@@ -110,7 +110,7 @@ import timber.log.Timber
         TimelineStatusWithAccount::class,
         ReferencedStatusId::class,
     ],
-    version = 52,
+    version = 53,
     autoMigrations = [
         AutoMigration(from = 1, to = 2, spec = AppDatabase.MIGRATE_1_2::class),
         AutoMigration(from = 2, to = 3),
@@ -190,6 +190,8 @@ import timber.log.Timber
         AutoMigration(from = 50, to = 51),
         // Moving Translation info to core.model
         AutoMigration(from = 51, to = 52),
+        // Rename contentFilterAction to filterAction
+        AutoMigration(from = 52, to = 53, spec = AppDatabase.MIGRATE_52_53::class),
     ],
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -527,6 +529,15 @@ WHERE a.accountId IS NULL
     @DeleteColumn(tableName = "PachliAccountEntity", columnName = "locked")
     @DeleteColumn(tableName = "PachliAccountEntity", columnName = "isBot")
     class MIGRATE_49_50 : AutoMigrationSpec
+
+    // Rename ConversationViewDataEntity.contentFilterAction to be consistent
+    // with StatusViewDataEntity.filterAction.
+    @RenameColumn(
+        tableName = "ConversationViewDataEntity",
+        fromColumnName = "contentFilterAction",
+        toColumnName = "filterAction",
+    )
+    class MIGRATE_52_53 : AutoMigrationSpec
 }
 
 val MIGRATE_8_9 = object : Migration(8, 9) {

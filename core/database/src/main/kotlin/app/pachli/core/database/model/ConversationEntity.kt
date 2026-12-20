@@ -70,17 +70,17 @@ data class ConversationData(
 data class ConversationViewDataEntity(
     val pachliAccountId: Long,
     val conversationId: String,
-    val contentFilterAction: FilterAction? = null,
+    val filterAction: FilterAction? = null,
     val accountFilterDecision: AccountFilterDecision? = null,
 )
 
 /**
- * Partial entity to update [ConversationViewDataEntity.contentFilterAction].
+ * Partial entity to update [ConversationViewDataEntity.filterAction].
  */
-data class ConversationContentFilterActionUpdate(
+data class ConversationFilterActionUpdate(
     val pachliAccountId: Long,
     val conversationId: String,
-    val contentFilterAction: FilterAction,
+    val filterAction: FilterAction,
 )
 
 /**

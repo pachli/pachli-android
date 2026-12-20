@@ -99,8 +99,8 @@ class ConversationsViewModel @AssistedInject constructor(
                         defaultIsExpanded = pachliAccount.config.alwaysOpenSpoiler,
                         // Mastodon filters don't apply to direct messages, so this
                         // is always FilterAction.NONE.
-                        contentFilterAction = FilterAction.NONE,
-                        quoteContentFilterAction = FilterAction.NONE,
+                        filterAction = FilterAction.NONE,
+                        quoteFilterAction = FilterAction.NONE,
                         accountFilterDecision = accountFilterDecision,
                     )
                 }

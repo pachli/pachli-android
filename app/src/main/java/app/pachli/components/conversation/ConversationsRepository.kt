@@ -37,8 +37,8 @@ import app.pachli.core.database.dao.TimelineDao
 import app.pachli.core.database.di.InvalidationTracker
 import app.pachli.core.database.di.TransactionProvider
 import app.pachli.core.database.model.ConversationAccountFilterDecisionUpdate
-import app.pachli.core.database.model.ConversationContentFilterActionUpdate
 import app.pachli.core.database.model.ConversationData
+import app.pachli.core.database.model.ConversationFilterActionUpdate
 import app.pachli.core.model.AccountFilterDecision
 import app.pachli.core.model.FilterAction
 import app.pachli.core.network.retrofit.MastodonApi
@@ -113,7 +113,7 @@ class ConversationsRepository @Inject constructor(
      * @param conversationId Conversation's server ID.
      */
     fun clearContentFilter(pachliAccountId: Long, conversationId: String) = externalScope.launch {
-        conversationsDao.upsert(ConversationContentFilterActionUpdate(pachliAccountId, conversationId, FilterAction.NONE))
+        conversationsDao.upsert(ConversationFilterActionUpdate(pachliAccountId, conversationId, FilterAction.NONE))
     }
 
     /**
