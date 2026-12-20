@@ -26,9 +26,9 @@ import androidx.room3.Upsert
 import androidx.room3.paging.PagingSourceDaoReturnTypeConverter
 import app.pachli.core.database.Converters
 import app.pachli.core.database.model.ConversationAccountFilterDecisionUpdate
-import app.pachli.core.database.model.ConversationContentFilterActionUpdate
 import app.pachli.core.database.model.ConversationData
 import app.pachli.core.database.model.ConversationEntity
+import app.pachli.core.database.model.ConversationFilterActionUpdate
 import app.pachli.core.database.model.ConversationViewDataEntity
 
 @Dao
@@ -45,7 +45,7 @@ interface ConversationsDao {
     suspend fun upsert(conversationViewData: ConversationViewDataEntity)
 
     @Upsert(entity = ConversationViewDataEntity::class)
-    suspend fun upsert(conversationContentFilterActionUpdate: ConversationContentFilterActionUpdate)
+    suspend fun upsert(conversationFilterActionUpdate: ConversationFilterActionUpdate)
 
     @Upsert(entity = ConversationViewDataEntity::class)
     suspend fun upsert(conversationAccountFilterDecisionUpdate: ConversationAccountFilterDecisionUpdate)
@@ -275,7 +275,7 @@ SELECT
     -- ConversationViewDataEntity
     cvd.pachliAccountId AS 'cvd_pachliAccountId',
     cvd.conversationId AS 'cvd_conversationId',
-    cvd.contentFilterAction AS 'cvd_contentFilterAction',
+    cvd.filterAction AS 'cvd_filterAction',
     cvd.accountFilterDecision AS 'cvd_accountFilterDecision'
 FROM ConversationEntity AS c
 LEFT JOIN TimelineStatusWithAccount AS s ON (c.pachliAccountId = s.pachliAccountId AND c.lastStatusId = s.statusId)
@@ -532,7 +532,7 @@ SELECT
     -- ConversationViewDataEntity
     cvd.pachliAccountId AS 'cvd_pachliAccountId',
     cvd.conversationId AS 'cvd_conversationId',
-    cvd.contentFilterAction AS 'cvd_contentFilterAction',
+    cvd.filterAction AS 'cvd_filterAction',
     cvd.accountFilterDecision AS 'cvd_accountFilterDecision'
 FROM ConversationEntity AS c
 LEFT JOIN TimelineStatusWithAccount AS s ON (c.pachliAccountId = s.pachliAccountId AND c.lastStatusId = s.statusId)

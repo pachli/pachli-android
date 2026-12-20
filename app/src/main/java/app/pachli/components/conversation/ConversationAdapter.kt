@@ -65,7 +65,7 @@ internal class ConversationAdapter(
     override fun getItemViewType(position: Int): Int {
         val item = getItem(position)
 
-        if (item?.lastStatus?.contentFilterAction == FilterAction.WARN) {
+        if (item?.lastStatus?.filterAction == FilterAction.WARN) {
             return ConversationViewKind.STATUS_FILTERED.ordinal
         }
 

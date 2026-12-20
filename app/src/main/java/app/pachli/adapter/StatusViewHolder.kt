@@ -98,7 +98,7 @@ open class StatusViewHolder<T : IStatusViewData>(
         statusDisplayOptions: StatusDisplayOptions,
         listener: StatusActionListener,
     ) {
-        if (!statusDisplayOptions.showStatusInfo || viewData.contentFilterAction == FilterAction.WARN) {
+        if (!statusDisplayOptions.showStatusInfo || viewData.filterAction == FilterAction.WARN) {
             statusInfo.hide()
             return
         }

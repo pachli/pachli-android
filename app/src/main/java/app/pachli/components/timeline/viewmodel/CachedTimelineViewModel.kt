@@ -77,13 +77,13 @@ class CachedTimelineViewModel @AssistedInject constructor(
             pagingData
                 .map { Pair(it, shouldFilterStatus(it.timelineStatus)) }
                 .filter { it.second != FilterAction.HIDE }
-                .map { (timelineStatusWithQuote, contentFilterAction) ->
+                .map { (timelineStatusWithQuote, filterAction) ->
                     StatusItemViewData.from(
                         pachliAccount = pachliAccount,
                         timelineStatusWithQuote,
                         isExpanded = pachliAccount.config.alwaysOpenSpoiler,
-                        contentFilterAction = contentFilterAction,
-                        quoteContentFilterAction = timelineStatusWithQuote.quotedStatus?.let { contentFilterModel?.filterActionFor(it.status) },
+                        filterAction = filterAction,
+                        quoteFilterAction = timelineStatusWithQuote.quotedStatus?.let { contentFilterModel?.filterActionFor(it.status) },
                         showSensitiveMedia = pachliAccount.config.alwaysShowSensitiveMedia,
                         filterContext = filterContext,
                     )

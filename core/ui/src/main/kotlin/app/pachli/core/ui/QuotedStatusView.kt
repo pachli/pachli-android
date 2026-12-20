@@ -119,7 +119,7 @@ class QuotedStatusView @JvmOverloads constructor(
     }
 
     override fun setupWithStatus(setContent: SetContent, glide: RequestManager, viewData: QuotedStatusViewData, listener: StatusActionListener, statusDisplayOptions: StatusDisplayOptions) {
-        when (viewData.contentFilterAction) {
+        when (viewData.filterAction) {
             FilterAction.HIDE -> {
                 binding.quotedStatusFiltered.root.hide()
                 binding.quotedStatusContainer.root.hide()

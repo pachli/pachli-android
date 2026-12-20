@@ -51,7 +51,7 @@ open class FilterableStatusViewHolder<T : IStatusViewData>(
         viewData: T,
         listener: StatusActionListener,
     ) {
-        if (viewData.contentFilterAction !== FilterAction.WARN) {
+        if (viewData.filterAction !== FilterAction.WARN) {
             matchedFilter = null
             setPlaceholderVisibility(false)
             return
