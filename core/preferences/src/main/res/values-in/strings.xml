@@ -60,4 +60,7 @@
     <string name="pref_quote_policy_nobody">Hanya Anda</string>
     <string name="pref_title_underline_links">Tautan bergaris bawah</string>
     <string name="pref_underline_links_mentions">Mention @</string>
+    <string name="pref_confirm_reblog_never">Tidak pernah mengkonfirmasi</string>
+    <string name="pref_confirm_reblog_uncaptioned">Konfirmasikan jika ada lampiran yang hilang keterangan</string>
+    <string name="pref_confirm_reblog_always">Selalu konfirmasi</string>
 </resources>
