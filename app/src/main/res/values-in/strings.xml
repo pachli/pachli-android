@@ -705,4 +705,14 @@
     <string name="compose_task_description_writing_post">Menulis postingan</string>
     <string name="compose_task_description_replying_fmt">Membalas %1$s</string>
     <string name="compose_task_description_quoting_fmt">Mengutip %1$s</string>
+    <string name="notification_collection_update_body_format">%1$s%2$s</string>
+    <string name="notification_collection_add_name">Ditambahkan ke koleksi</string>
+    <string name="notification_collection_add_description">Pemberitahuan saat ditambahkan ke koleksi orang lain</string>
+    <string name="notification_collection_update_name">Koleksi diperbarui</string>
+    <string name="notification_collection_update_description">Pemberitahuan ketika koleksi Anda berada di diperbarui</string>
+    <string name="notification_collection_add_format">&lt;b&gt;%1$s&lt;/b&gt; ditambahkan Anda ke koleksi</string>
+    <string name="notification_collection_update_format">&lt;b&gt;%1$s&lt;/b&gt; memperbarui koleksi yang Anda ikuti</string>
+    <string name="pref_labs_glide_use_image_decoder_title">Gunakan ImageDecoder saat memuat gambar</string>
+    <string name="pref_labs_glide_user_image_decoder_on_summary">Dapat meningkatkan kinerja dan penggunaan memori</string>
+    <string name="pref_labs_glide_user_image_decoder_off_summary">Perilaku sampai ke Pachli 3.10</string>
 </resources>
