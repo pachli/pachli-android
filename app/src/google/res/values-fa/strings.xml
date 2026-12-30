@@ -1,2 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+    <string name="action_delete_remote_model_fmt">حذف %1$s</string>
+    <string name="action_download_remote_model_fmt">بارگیری %1$s</string>
+    <string name="content_description_loading_fmt">در حال بارگیری %1$s</string>
+    <string name="content_description_loaded_fmt">بارگیری شد، %1$s</string>
+    <string name="content_description_available_fmt">%1$s، ­برای بارگیری در دسترس است</string>
+    <string name="update_dialog_message">برای مشاهده جزییات Google Play باز شود؟</string>
+    <string name="update_dialog_positive">Google Play باز شود</string>
+    <string name="pref_translation_require_wifi">برای بارگیری بسته‌های زبانی اتصال به وای‌فای الزامی است</string>
+    <string name="pref_translation_manage_languages">مدیریت بسته‌های زبانی</string>
+    <string name="translation_model_manager_fragment_title">بسته‌های زبانی</string>
+    <string name="translation_model_manager_fragment_info">زبان‌هایی که Pachli می‌تواند با استفاده از Google Translate بین آن‌ها برگردان کند. دانلود بسته‌های زبانی از قبل، سرعت برگردان را افزایش می‌دهد.</string>
+    <string name="translation_model_manager_fragment_downloaded_heading">بارگیری شد</string>
+    <string name="translation_model_manager_fragment_remote_heading">برای بارگیری لمس کنید</string>
+    <string name="fragment_confirm_download_language_dialog_title_fmt">%1$s با داده‌های تلفن همراه بارگیری شود؟</string>
+    <string name="fragment_confirm_download_language_dialog_msg">این کار معمولاً ۳۰ تا ۶۰ مگابایت از داده تلفن همراه شما مصرف می‌کند.</string>
+</resources>
