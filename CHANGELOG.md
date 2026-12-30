@@ -1,5 +1,30 @@
 # Pachli changelog
 
+## v3.12.0
+
+See https://pachli.app/pachli/2026/12/30/3.12.0-release.html for full details and credits.
+
+### New features and other improvements
+
+- Add a blank line between title and link to incoming shared links (#[2565](https://github.com/pachli/pachli-android/pull/2565), [Guillermo](https://github.com/pachli/pachli-android/commits?author=guimormor@alu.edu.gva.es))
+
+### Significant bug fixes
+
+- Save and use the user's filter choice ([Nik Clayton](https://github.com/pachli/pachli-android/commits?author=nik@ngo.org.uk))
+- Don't throttle different UI actions (#[2574](https://github.com/pachli/pachli-android/pull/2574), [Nik Clayton](https://github.com/pachli/pachli-android/commits?author=nik@ngo.org.uk))
+- Don't crash opening language packs preference on older devices (#[2570](https://github.com/pachli/pachli-android/pull/2570), [Nik Clayton](https://github.com/pachli/pachli-android/commits?author=nik@ngo.org.uk))
+- Support custom fonts in Compose themes (#[2556](https://github.com/pachli/pachli-android/pull/2556), [Nik Clayton](https://github.com/pachli/pachli-android/commits?author=nik@ngo.org.uk))
+
+### Translations
+
+- Update Estonian translations ([Priit Jõerüüt](https://github.com/pachli/pachli-android/commits?author=jrthwlate@users.noreply.hosted.weblate.org))
+- Update French translations ([Terry L](https://github.com/pachli/pachli-android/commits?author=tl@users.noreply.hosted.weblate.org))
+- Update Indonesian translations ([Doctorredits_here](https://github.com/pachli/pachli-android/commits?author=alkaf.2018@users.noreply.hosted.weblate.org))
+- Update Irish translations ([Aindriú Mac Giolla Eoin](https://github.com/pachli/pachli-android/commits?author=aindriu80@users.noreply.hosted.weblate.org))
+- Update Norwegian Nynorsk translations ([Kraksen](https://github.com/pachli/pachli-android/commits?author=kraks@users.noreply.hosted.weblate.org))
+- Update Slovak translations ([Russssty](https://github.com/pachli/pachli-android/commits?author=russssty@users.noreply.hosted.weblate.org))
+- Update Spanish translations ([Juan M Sevilla](https://github.com/pachli/pachli-android/commits?author=jumase@users.noreply.hosted.weblate.org))
+
 ## v3.11.0
 
 See https://pachli.app/pachli/2026/11/29/3.11.0-release.html for full details and credits.
