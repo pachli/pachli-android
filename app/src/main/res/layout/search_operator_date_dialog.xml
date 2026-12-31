@@ -36,7 +36,8 @@
         <RadioButton
             android:id="@+id/radioAll"
             android:layout_width="match_parent"
-            android:layout_height="?attr/listPreferredItemHeightSmall"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/listPreferredItemHeightSmall"
             android:gravity="center_vertical"
             android:paddingStart="@dimen/abc_select_dialog_padding_start_material"
             android:text="@string/search_operator_date_dialog_all"
@@ -47,7 +48,8 @@
         <RadioButton
             android:id="@+id/radioLastDay"
             android:layout_width="match_parent"
-            android:layout_height="?attr/listPreferredItemHeightSmall"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/listPreferredItemHeightSmall"
             android:gravity="center_vertical"
             android:paddingStart="@dimen/abc_select_dialog_padding_start_material"
             android:text="@string/search_operator_date_dialog_today"
@@ -58,7 +60,8 @@
         <RadioButton
             android:id="@+id/radioLast7Days"
             android:layout_width="match_parent"
-            android:layout_height="?attr/listPreferredItemHeightSmall"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/listPreferredItemHeightSmall"
             android:gravity="center_vertical"
             android:paddingStart="@dimen/abc_select_dialog_padding_start_material"
             android:text="@string/search_operator_date_dialog_last_7_days"
@@ -69,7 +72,8 @@
         <RadioButton
             android:id="@+id/radioLast30Days"
             android:layout_width="match_parent"
-            android:layout_height="?attr/listPreferredItemHeightSmall"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/listPreferredItemHeightSmall"
             android:gravity="center_vertical"
             android:paddingStart="@dimen/abc_select_dialog_padding_start_material"
             android:text="@string/search_operator_date_dialog_last_30_days"
@@ -80,7 +84,8 @@
         <RadioButton
             android:id="@+id/radioLast6Months"
             android:layout_width="match_parent"
-            android:layout_height="?attr/listPreferredItemHeightSmall"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/listPreferredItemHeightSmall"
             android:gravity="center_vertical"
             android:paddingStart="@dimen/abc_select_dialog_padding_start_material"
             android:text="@string/search_operator_date_dialog_last_6_months"
