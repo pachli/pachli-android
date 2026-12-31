@@ -423,4 +423,21 @@
     <string name="error_media_playback">پخش شکست خورد: %1$s</string>
     <string name="dialog_delete_filter_positive_action">حذف</string>
     <string name="dialog_delete_filter_text">«%1$s» حذف پالایهٔ ؟</string>
+    <string name="action_remove_tab">حذف زبانه</string>
+    <string name="action_manage_tabs">مدیریت زبانه‌ها</string>
+    <string name="title_public_trending">پُر طرفدار</string>
+    <string name="title_public_trending_links">پیوندهای پُر طرفدار</string>
+    <string name="title_public_trending_statuses">فرسته‌های پُر طرفدار</string>
+    <string name="title_tab_public_trending_hashtags">برچسب‌ها</string>
+    <string name="title_tab_public_trending_links">پیوندها</string>
+    <string name="title_tab_public_trending_statuses">فرسته‌ها</string>
+    <string name="action_suggestions">حساب‌های پیشنهادی</string>
+    <string name="manage_lists">مدیریت سیاهه‌ها</string>
+    <string name="pref_title_content_filters">پالایه‌های محتوا</string>
+    <string name="pref_summary_content_filters">کارساز شما از پالایه‌های محتوا پشتیبانی نمی‌کند</string>
+    <string name="pref_title_account_notification_filters">پالایه‌های آگاهی</string>
+    <string name="pref_account_notification_filters_subtitle">نحوه برخورد با آگاهی‌های حساب‌های کاربری…</string>
+    <string name="pref_account_notification_filters_label_not_followed">... پیگیر آنها نیستید</string>
+    <string name="pref_account_notification_filters_label_younger_30d">... در ۳۰ روز گذشته ایجاد شده‌اند</string>
+    <string name="pref_title_account_conversation_filters">پالایه‌های گفت‌وگو</string>
 </resources>
