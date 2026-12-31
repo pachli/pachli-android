@@ -440,4 +440,9 @@
     <string name="pref_account_notification_filters_label_not_followed">... پیگیر آنها نیستید</string>
     <string name="pref_account_notification_filters_label_younger_30d">... در ۳۰ روز گذشته ایجاد شده‌اند</string>
     <string name="pref_title_account_conversation_filters">پالایه‌های گفت‌وگو</string>
+    <string name="notification_collection_add_name">افزودن به سیاهه</string>
+    <string name="notification_collection_update_name">به‌روزرسانی سیاهه</string>
+    <string name="notification_collection_update_description">آگاهی‌ها هنگام به‌روزرسانی سیاهه‌ای که در آن هستید</string>
+    <string name="notification_moderation_warnings_name">هشدارهای مدیریتی</string>
+    <string name="pref_title_font_family">خانوادهٔ قلم</string>
 </resources>
