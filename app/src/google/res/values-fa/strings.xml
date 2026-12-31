@@ -15,4 +15,9 @@
     <string name="translation_model_manager_fragment_remote_heading">برای بارگیری لمس کنید</string>
     <string name="fragment_confirm_download_language_dialog_title_fmt">%1$s با داده‌های تلفن همراه بارگیری شود؟</string>
     <string name="fragment_confirm_download_language_dialog_msg">این کار معمولاً ۳۰ تا ۶۰ مگابایت از داده تلفن همراه شما مصرف می‌کند.</string>
+    <string name="fragment_confirm_delete_language_dialog_title_fmt">حذف %1$s؟</string>
+    <string name="fragment_confirm_delete_language_dialog_msg">اگر این زبان را حذف کنید، دفعه بعد که به آن نیاز باشد، دوباره بارگیری خواهد شد.</string>
+    <string name="fragment_google_disclaimer_dialog_title">سلب مسئولیت درباره برگردان</string>
+    <string name="action_translate_mlkit">برگردان با گوگل</string>
+    <string name="label_translated_mlkit">به وسیله گوگل برگردان شده است</string>
 </resources>
