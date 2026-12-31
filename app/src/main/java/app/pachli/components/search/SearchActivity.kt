@@ -19,15 +19,19 @@ package app.pachli.components.search
 import android.annotation.SuppressLint
 import android.app.SearchManager
 import android.content.Intent
+import android.graphics.Rect
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
+import android.view.View
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.annotation.OptIn
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SearchView
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.MenuProvider
 import androidx.core.view.ViewGroupCompat
 import androidx.core.view.updateLayoutParams
@@ -299,6 +303,15 @@ class SearchActivity :
             lifecycleScope.launch {
                 val dialogBinding = SearchOperatorAttachmentDialogBinding.inflate(layoutInflater, null, false)
 
+                // Ensure the labels align with the baseline of the chips. Necessary if the
+                // chips run over multiple lines.
+                val layoutListener = View.OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                    alignTextViewToChipByBaseline(dialogBinding.root, dialogBinding.titleMedia, dialogBinding.chipNoMedia)
+                    alignTextViewToChipByBaseline(dialogBinding.root, dialogBinding.titleImage, dialogBinding.chipNoImage)
+                    alignTextViewToChipByBaseline(dialogBinding.root, dialogBinding.titleVideo, dialogBinding.chipNoVideo)
+                    alignTextViewToChipByBaseline(dialogBinding.root, dialogBinding.titleAudio, dialogBinding.chipNoAudio)
+                }
+
                 with(dialogBinding) {
                     // Disable individual groups/headings based on the type of media that
                     // searches can be filtered by
@@ -362,6 +375,8 @@ class SearchActivity :
                             chipgroupMedia.clearCheck()
                         }
                     }
+
+                    root.addOnLayoutChangeListener(layoutListener)
                 }
 
                 // Initialise the UI from the existing operator
@@ -406,6 +421,8 @@ class SearchActivity :
                     .setTitle(R.string.search_operator_attachment_dialog_title)
                     .create()
                     .await(android.R.string.ok, android.R.string.cancel)
+
+                dialogBinding.root.removeOnLayoutChangeListener(layoutListener)
 
                 if (button == AlertDialog.BUTTON_POSITIVE) {
                     val option = if (dialogBinding.chipNoMedia.isChecked) {
@@ -1163,4 +1180,28 @@ class SearchActivity :
     override suspend fun search(token: String): List<ComposeAutoCompleteAdapter.AutocompleteResult> {
         return viewModel.searchAccountAutocompleteSuggestions(token)
     }
+}
+
+/**
+ * Translate [textView] in the Y axis so its baseline lines up with [chip].
+ * Both views must be in [constraintLayout].
+ *
+ * Necessary because a [ConstraintLayout] can't do baseline alignment
+ * between views that are not direct siblings, and the [Chip] is in a
+ * [ChipGroup][com.google.android.material.chip.ChipGroup] that prevents
+ * that.
+ *
+ * @param constraintLayout [ConstraintLayout] where [textView] and [chip]
+ * are descendants.
+ * @param textView [TextView] to align-by-baseline with [chip].
+ * @param chip [Chip] used for alignment. Is not moved.
+ */
+private fun alignTextViewToChipByBaseline(constraintLayout: ConstraintLayout, textView: TextView, chip: Chip) {
+    if (chip.baseline < 0 || textView.baseline < 0) return
+
+    val rect = Rect(0, 0, chip.width, chip.baseline)
+    constraintLayout.offsetDescendantRectToMyCoords(chip, rect)
+
+    val targetTop = rect.bottom - textView.baseline
+    textView.translationY = (targetTop - textView.top).toFloat()
 }

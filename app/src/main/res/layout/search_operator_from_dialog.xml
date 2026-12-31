@@ -38,7 +38,8 @@
         <RadioButton
             android:id="@+id/radioAll"
             android:layout_width="match_parent"
-            android:layout_height="?attr/listPreferredItemHeightSmall"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/listPreferredItemHeightSmall"
             android:gravity="center_vertical"
             android:paddingStart="@dimen/abc_select_dialog_padding_start_material"
             android:text="@string/search_operator_from_dialog_all"
@@ -49,7 +50,8 @@
         <RadioButton
             android:id="@+id/radioMe"
             android:layout_width="match_parent"
-            android:layout_height="?attr/listPreferredItemHeightSmall"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/listPreferredItemHeightSmall"
             android:gravity="center_vertical"
             android:paddingStart="@dimen/abc_select_dialog_padding_start_material"
             android:text="@string/search_operator_from_dialog_me"
@@ -60,7 +62,8 @@
         <RadioButton
             android:id="@+id/radioIgnoreMe"
             android:layout_width="match_parent"
-            android:layout_height="?attr/listPreferredItemHeightSmall"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/listPreferredItemHeightSmall"
             android:gravity="center_vertical"
             android:paddingStart="@dimen/abc_select_dialog_padding_start_material"
             android:textAppearance="?android:attr/textAppearanceMedium"
@@ -78,7 +81,8 @@
         <RadioButton
             android:id="@+id/radioOtherAccount"
             android:layout_width="match_parent"
-            android:layout_height="?attr/listPreferredItemHeightSmall"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/listPreferredItemHeightSmall"
             android:gravity="center_vertical"
             android:paddingStart="@dimen/abc_select_dialog_padding_start_material"
             android:text="@string/search_operator_from_dialog_other_account"
@@ -89,7 +93,8 @@
         <RadioButton
             android:id="@+id/radioIgnoreOtherAccount"
             android:layout_width="match_parent"
-            android:layout_height="?attr/listPreferredItemHeightSmall"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/listPreferredItemHeightSmall"
             android:gravity="center_vertical"
             android:paddingStart="@dimen/abc_select_dialog_padding_start_material"
             android:text="@string/search_operator_from_dialog_ignore_other_account"

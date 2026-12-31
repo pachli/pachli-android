@@ -26,11 +26,13 @@
 
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/chipgroup_media"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/barrier4"
         app:layout_constraintTop_toTopOf="parent"
         app:selectionRequired="false"
+        app:singleLine="false"
         app:singleSelection="true">
 
         <com.google.android.material.chip.Chip
@@ -60,11 +62,13 @@
 
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/chipgroup_images"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/barrier4"
         app:layout_constraintTop_toBottomOf="@id/mediaDivider"
         app:selectionRequired="false"
+        app:singleLine="false"
         app:singleSelection="true">
 
         <com.google.android.material.chip.Chip
@@ -85,12 +89,14 @@
 
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/chipgroup_video"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/barrier4"
         app:layout_constraintStart_toStartOf="@+id/chipgroup_media"
         app:layout_constraintTop_toBottomOf="@id/chipgroup_images"
         app:selectionRequired="false"
+        app:singleLine="false"
         app:singleSelection="true">
 
         <com.google.android.material.chip.Chip
@@ -110,11 +116,13 @@
 
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/chipgroup_audio"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/barrier4"
         app:layout_constraintTop_toBottomOf="@id/chipgroup_video"
         app:selectionRequired="false"
+        app:singleLine="false"
         app:singleSelection="true">
 
         <com.google.android.material.chip.Chip
