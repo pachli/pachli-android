@@ -335,7 +335,7 @@
     <string name="action_set_focus">تنظیم نقطهٔ تمرکز</string>
     <string name="duration_no_change">(بدون تغییر)</string>
     <string name="set_focus_description">ضربه زده یا دایره را کشیده تا نقطهٔ کانونی‌ای که همواره باید در بندانگشتی‌ها نمایان باشد را برگزینید.</string>
-    <string name="compose_save_draft_loses_media">ذخیرهٔ پیش‌نویس؟ (پیوست‌ها هنگام بازگردانی پیش‌نویس، دوباره بارگذاری خواهند شد)</string>
+    <string name="compose_save_draft_loses_media">پیوست‌ها هنگام بازگردانی پیش‌نویس، دوباره بارگذاری خواهند شد.</string>
     <string name="notification_report_format">گزارش جدید روی %1$s</string>
     <string name="notification_header_report_format">%1$s، %2$s را گزارش داد</string>
     <plurals name="notification_summary_report_format">
@@ -445,4 +445,28 @@
     <string name="notification_collection_update_description">آگاهی‌ها هنگام به‌روزرسانی سیاهه‌ای که در آن هستید</string>
     <string name="notification_moderation_warnings_name">هشدارهای مدیریتی</string>
     <string name="pref_title_font_family">خانوادهٔ قلم</string>
+    <string name="title_quotes">نقل قول</string>
+    <string name="title_delete_scheduled_statuses">فرسته‌های زمان‌بندی‌شدهٔ انتخاب‌شده حذف شوند؟</string>
+    <string name="delete_scheduled_statuses_msg">این کار فرسته‌های زمان‌بندی‌شدهٔ انتخاب‌شده را برای همیشه حذف می‌کند.</string>
+    <string name="action_delete_scheduled_statuses">حذف فرسته‌های انتخاب شده</string>
+    <string name="followed_hashtags_summary_fmt">%1$s از %2$s (آخرین %3$s)</string>
+    <string name="notification_severed_relationships_format">ارتباط با &lt;b&gt;%1$s&lt;/b&gt; قطع شد</string>
+    <string name="notification_severed_relationships_domain_block_body">یکی از ناظران، دامنه را تعلیق کرد</string>
+    <string name="notification_severed_relationships_user_domain_block_body">شما دامنه را مسدود کردید</string>
+    <string name="notification_severed_relationships_account_suspension_body">یکی از ناظران حساب را تعلیق کرد</string>
+    <string name="notification_severed_relationships_unknown_body">دلیل ناشناخته</string>
+    <string name="notification_severed_relationships_domain_block_fmt">یکی از مدیران %1$s &lt;b&gt;%2$s&lt;/b&gt; را مسدود کرد</string>
+    <string name="notification_severed_relationships_user_domain_block_fmt">شما &lt;b&gt;%1$s&lt;/b&gt; را مسدود کردید</string>
+    <string name="notification_severed_relationships_account_suspension_fmt">یکی از مدیران %1$s &lt;b&gt;%2$s&lt;/b&gt; را مسدود کرد</string>
+    <string name="notification_severed_relationships_unknown_fmt">&lt;b&gt;%1$s&lt;/b&gt; مسدود شده است (دلیل ناشناخته)</string>
+    <string name="notification_moderation_warning_title">یک پیام از طرف ناظران شما</string>
+    <string name="notification_moderation_warning_body_none_fmt">شما یک هشدار نظارتی دریافت کرده‌اید: %1$s</string>
+    <string name="notification_moderation_warning_body_disable_fmt">حساب شما غیرفعال شد: %1$s</string>
+    <string name="notification_moderation_warning_body_mark_statuses_as_sensitive_fmt">برخی از فرسته‌های شما به‌عنوان حساسیت برانگیز نشان‌گذاری شده‌اند: %1$s</string>
+    <string name="notification_moderation_warning_body_delete_statuses_fmt">برخی از فرسته‌های شما حذف شده‌اند: %1$s</string>
+    <string name="notification_moderation_warning_body_silence_fmt">حساب کاربری شما محدود شده است: %1$s</string>
+    <string name="notification_moderation_warning_body_suspend_fmt">حساب کاربری شما تعلیق شده است: %1$s</string>
+    <string name="notification_moderation_warning_body_unknown_fmt">شما یک هشدار نظارتی دریافت کرده‌اید: %1$s</string>
+    <string name="notification_moderation_warning_tap_for_more">لمس کنید تا جزییات بیشتر را روی کارساز خود ببینید.</string>
+    <string name="pref_title_notification_filter_moderation_warning">یک ناظر پیامی ارسال می‌کند</string>
 </resources>
