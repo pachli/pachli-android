@@ -123,4 +123,5 @@
     <string name="action_unmute">ناخموشی</string>
     <string name="action_follow">پیگیری</string>
     <string name="dialog_unfollow_warning">ناپیگیری این حساب؟</string>
+    <string name="post_continued_thread">رشتهٔ دنباله‌دار</string>
 </resources>
