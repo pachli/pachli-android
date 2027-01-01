@@ -1,0 +1,3 @@
+پَکلی ۳.۱۲.۰
+
+مشاهده در https://github.com/pachli/pachli-android/releases/tag/v3.12.0
