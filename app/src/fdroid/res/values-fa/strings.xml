@@ -1,2 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+    <string name="update_dialog_message">برای مشاهده جزییات اف-دروید باز شود؟</string>
+    <string name="update_dialog_positive">اف-دروید باز شود</string>
+</resources>

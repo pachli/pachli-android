@@ -10,17 +10,17 @@
     <string name="action_close">بستن</string>
     <string name="action_browser_login">ورود با مرورگر</string>
     <string name="error_invalid_domain">دامنهٔ نامعتبر وارد شده</string>
-    <string name="error_failed_app_registration_fmt">%1$s: احراز هویت با این نمونه شکست خورد. اگر مشکل ادامه داشت، ورود در مرورگر را از فهرست بیازمایید.</string>
+    <string name="error_failed_app_registration_fmt">اعتبارسنجی هویت در آن کارساز با شکست روبه‌رو شد: %1$s</string>
     <string name="error_authorization_unknown">خطای احراز هویت ناشناخته‌ای رخ داد. اگر مشکل ادامه داشت، ورود در مرورگر را از فهرست بیازمایید.</string>
     <string name="error_authorization_denied">احراز هویت رد شد. اگر مطمئنید که اطّلاعات را درست وارد کرده‌اید، ورود در مرورگر را از فهرست بیازمایید.</string>
-    <string name="error_retrieving_oauth_token_fmt">%1$s: دریافت ژتون ورود شکست خورد. اگر مشکل ادامه داشت، ورود در مرورگر را از فهرست بیازمایید.</string>
+    <string name="error_retrieving_oauth_token_fmt">دریافت شناسهٔ ورود با شکست مواجه شد. اگر این مشکل ادامه داشت، گزینهٔ «ورود در مرورگر» را از منو امتحان کنید: %1$s</string>
     <string name="error_loading_account_details_fmt">%1$s: شکست در بار کردن جزییات حساب</string>
     <string name="hint_domain">کدام نمونه؟</string>
-    <string name="action_login">ورود با تاسکی</string>
+    <string name="action_login">ورود با پَکلی</string>
     <string name="link_whats_an_instance">نمونه چیست؟</string>
     <string name="login_connection">در حال وصل شدن…</string>
     <string name="title_login">ورود</string>
     <string name="error_could_not_load_login_page">نتوانست صفحهٔ ورود را بار کند.</string>
-    <string name="instance_rule_info">با ورودتان، قواعد %1$s را می‌پذیرید.</string>
+    <string name="instance_rule_info">با ورودتان، قوانین %1$s را می‌پذیرید.</string>
     <string name="instance_rule_title">قواعد %1$s</string>
 </resources>

@@ -1,21 +1,25 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about_title_activity">درباره</string>
     <string name="about_device_info_title">افزاره‌تان</string>
     <string name="about_account_info_title">حسابتان</string>
     <string name="about_copied">اطّلاعات افزاره و نگارش رونوشت شد</string>
     <string name="about_copy">رونوشت از اطّلاعات افزاره و نگارش</string>
-    <string name="about_powered_by_pachli">قدرت‌گرفته از تاسکی</string>
-    <string name="about_pachli_license">تاسکی نرم‌افزاری آزاد است که تحت نگارش ۳ از پروانهٔ جامع همگانی گنو منتشر شده است. پروانه را می‌توانید از این‌جا ببینید: https://www.gnu.org/licenses/gpl-3.0.en.html</string>
+    <string name="about_powered_by_pachli">قدرت‌گرفته از پَکلی</string>
+    <string name="about_pachli_license">پَکلی نرم‌افزاری آزاد و متن‌باز است. مجوز انتشار آن، مجوز عمومی همگانی گنو نسخهٔ ۳ است. متن این مجوز در نشانی زیر در دسترس است: https://www.gnu.org/licenses/gpl-3.0.en.html</string>
     <string name="about_project_site">پایگاه وب پروژه: https://pachli.app</string>
     <string name="about_bug_feature_request_site">گزارش مشکلات و درخواست ویژگی‌ها:
 \nhttps://github.com/pachli/pachli-android/issues</string>
-    <string name="about_pachli_account">نمایهٔ تاسکی</string>
+    <string name="about_pachli_account">نمایهٔ پَکلی</string>
     <string name="title_licenses">پروانه‌ها</string>
     <string name="about_device_info">%1$s %2$s
 \nنگارش اندروید: %3$s
 \nنگارش SDK‏: %4$d</string>
     <string name="about_account_info">‎@%1$s@%2$s
 \nنگارش: %3$s</string>
-    <string name="license_description">تاسکی کد و دارایی‌هایی از پروژه‌های نرم‌افزار آزاد زیر دارد:</string>
+    <string name="license_description">پَکلی شامل کد و منابعی از پروژه‌های متن‌باز زیر است:</string>
+    <string name="notification_details_pachli_exempt">آیا محدودیت بهینه‌سازی باتری برای پَکلی برداشته شده است؟</string>
+    <string name="notification_details_pachli_exempt_help">پَکلی از بهینه‌سازی باتری کنار گذاشته نشده است. ممکن است اندروید هنگام خاموش بودن صفحه، آگاهی‌ها را دیرتر به شما برساند.</string>
+    <string name="notification_details_usage_event_label">اندروید می‌تواند فعالیت برنامه‌ها را در پس‌زمینه محدود کند. این سیاهه نشان می‌دهد پَکلی در سه روز گذشته چگونه محدود شده است؛ تازه‌ترین مورد در بالا قرار دارد.</string>
+    <string name="about_nivenly_foundation">پَکلی پروژه‌ای از &lt;a href=\"https://nivenly.org\"&gt;بنیاد نیونلی&lt;/a&gt; است.</string>
 </resources>

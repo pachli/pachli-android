@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="action_share_as">هم‌رسانی به عنوان …</string>
+    <string name="error_mime_type_fmt">پَکلی برای هم‌رسانی محتوا با گونهٔ «%1$s» گشوده شد، اما این گونه را پردازش نمی‌کند.</string>
 </resources>
