@@ -16,7 +16,7 @@
     <string name="error_retrieving_oauth_token_fmt">دریافت شناسهٔ ورود با شکست مواجه شد. اگر این مشکل ادامه داشت، گزینهٔ «ورود در مرورگر» را از منو امتحان کنید: %1$s</string>
     <string name="error_loading_account_details_fmt">%1$s: شکست در بار کردن جزییات حساب</string>
     <string name="hint_domain">کدام نمونه؟</string>
-    <string name="action_login">ورود با تاسکی</string>
+    <string name="action_login">ورود با پَکلی</string>
     <string name="link_whats_an_instance">نمونه چیست؟</string>
     <string name="login_connection">در حال وصل شدن…</string>
     <string name="title_login">ورود</string>
