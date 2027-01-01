@@ -10,7 +10,7 @@
     <string name="pref_translation_require_wifi">برای بارگیری بسته‌های زبانی اتصال به وای‌فای الزامی است</string>
     <string name="pref_translation_manage_languages">مدیریت بسته‌های زبانی</string>
     <string name="translation_model_manager_fragment_title">بسته‌های زبانی</string>
-    <string name="translation_model_manager_fragment_info">زبان‌هایی که Pachli می‌تواند با استفاده از Google Translate بین آن‌ها برگردان کند. دانلود بسته‌های زبانی از قبل، سرعت برگردان را افزایش می‌دهد.</string>
+    <string name="translation_model_manager_fragment_info">زبان‌هایی که پَکلی می‌تواند با استفاده از گوگل‌تِرَنسلِیت بین آن‌ها برگردان کند. بارگیری بسته‌های زبانی از قبل، سرعت برگردان را افزایش می‌دهد.</string>
     <string name="translation_model_manager_fragment_downloaded_heading">بارگیری شد</string>
     <string name="translation_model_manager_fragment_remote_heading">برای بارگیری لمس کنید</string>
     <string name="fragment_confirm_download_language_dialog_title_fmt">%1$s با داده‌های تلفن همراه بارگیری شود؟</string>
