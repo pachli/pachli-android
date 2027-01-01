@@ -1,2 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+    <string name="account_manager_error_account_does_not_exist">این حساب در پایگاه دادهٔ محلی وجود ندارد. چنین اتفاقی نباید هرگز رخ دهد. اگر این پیام را مشاهده کردید، لطفاً آن را به نشانی team@pachli.app گزارش دهید.</string>
+    <string name="account_manager_error_dao">خطای پایگاه داده رخ داده است. لطفاً موضوع را به نشانی team@pachli.app گزارش کنید: %1$s</string>
+</resources>
